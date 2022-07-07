@@ -12,4 +12,16 @@ in ACM SIGGRAPH, ACM Transactions on Graphics, Symposium on Geometry
 Processing and Eurographics. It was supported by two grants from the
 European Research Council (ERC): GOODSHAPE and VORPALINE.
 
+[Graphite project on github](https://github.com/BrunoLevy/GraphiteThree)
 
+Compiling
+---------
+  - [Instructions for Linux](compiling_Linux)
+  - [Instructions for Windows](compiling_Windows)
+  - [Instructions for OS/X](compiling_MacOS)
+
+References
+----------
+ - [Projects and publications with geogram](https://github.com/BrunoLevy/geogram/wiki/Publications)
+ - [Third-party libraries](https://github.com/BrunoLevy/geogram/wiki/ThirdParty)
+ - [Keynote Eurographics presentation on geogram](https://fr.slideshare.net/BrunoLevy4/the-joy-of-computer-graphics-programming).
