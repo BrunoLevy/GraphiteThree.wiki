@@ -23,5 +23,6 @@ Compiling
 References
 ----------
  - [Projects and publications with geogram/Graphite](https://github.com/BrunoLevy/geogram/wiki/Publications)
+ - [Programmer's reference manual](https://brunolevy.github.io/GraphiteThree/)
  - [Third-party libraries](https://github.com/BrunoLevy/geogram/wiki/ThirdParty)
  - [Keynote Eurographics presentation on geogram](https://fr.slideshare.net/BrunoLevy4/the-joy-of-computer-graphics-programming).
