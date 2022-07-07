@@ -1,4 +1,4 @@
-# Geogram compilation on MacOS
+# Graphite compilation on MacOS
 
 Prerequisites
 -------------
@@ -8,13 +8,14 @@ Prerequisites
 Quick compilation guide
 -----------------------
 ```
-$ git clone https://github.com/BrunoLevy/geogram.git
-$ cd geogram
+$ git clone --recurse-submodules https://github.com/BrunoLevy/GraphiteThree.git
+$ cd GraphiteThree
+$ git submodule update --recursive --remote 
 $ ./configure.sh
 $ cd Build/Darwin-clang-dynamic-Release
 $ make -j 8
 ```
 
-This will compile the geogram library as well as demo programs. Demo
-programs are generated in the `bin/` subdirectory.
+Graphite is generated in the `bin/` subdirectory.
+
 

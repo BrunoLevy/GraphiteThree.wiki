@@ -1,4 +1,4 @@
-# Geogram compilation on Linux
+# Graphite compilation on Linux
 
 Prerequisites
 -------------
@@ -14,13 +14,13 @@ $ sudo apt-get install cmake build-essential libX11-dev libxcb1-dev libxau-dev l
 Quick compilation guide
 -----------------------
 ```
-$ git clone https://github.com/BrunoLevy/geogram.git
-$ cd geogram
+$ git clone --recurse-submodules https://github.com/BrunoLevy/GraphiteThree.git
+$ cd GraphiteThree
+$ git submodule update --recursive --remote 
 $ ./configure.sh
 $ cd Build/Linux64-gcc-dynamic-Release
 $ make -j 8
 ```
 
-This will compile the geogram library as well as demo programs. Demo
-programs are generated in the `bin/` subdirectory.
+Graphite is generated in the `bin/` subdirectory.
 

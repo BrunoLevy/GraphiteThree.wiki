@@ -1,4 +1,4 @@
-# Geogram compilation on Windows
+# Graphite compilation on Windows
 
 Prerequisites
 -------------
@@ -9,13 +9,17 @@ Prerequisites
 
 Quick compilation guide
 -----------------------
-- git clone `https://github.com/BrunoLevy/geogram.git` _(if you installed Tortoise git, right click in current folder, git clone, enter repository address)_
-- open `Geogram` folder
+- git clone --recurse-submodules
+`https://github.com/BrunoLevy/GraphiteThree.git` _(if you installed Tortoise git, right click in current folder, git clone, enter repository address, select `recursive` checkbox)_
+- open `GraphiteThree` folder
 - double click on `configure.bat` _it should display a message that solution was generated_
-- open `Build/Windows/Geogram.sln` in VisualStudio
+- open `Build/Windows/GraphiteThree.sln` in VisualStudio
 - set `Release` mode (default is `Debug`)
 - build solution
 
-This will compile the geogram library as well as demo programs. Demo
-programs are generated in the `Build\Release\bin` subdirectory.
+Graphite is generated in the `Build\Release\bin` subdirectory.
+To start it from Visual C++, right click on GRAPHITE/binaries/Graphite in the
+solution explorer and set it as the startup project. Then `<Ctrl><F5>`
+starts Graphite (or `<F5>` to start Graphite in the debugger).
+
 
