@@ -12,6 +12,7 @@ Quick compilation guide
 - git clone --recurse-submodules
 `https://github.com/BrunoLevy/GraphiteThree.git` _(if you installed Tortoise git, right click in current folder, git clone, enter repository address, select `recursive` checkbox)_
 - open `GraphiteThree` folder
+- in a terminal (or using `git shell here` if you installed Tortoise git) `git submodule update --recursive --remote`
 - double click on `configure.bat` _it should display a message that solution was generated_
 - open `Build/Windows/GraphiteThree.sln` in VisualStudio
 - set `Release` mode (default is `Debug`)

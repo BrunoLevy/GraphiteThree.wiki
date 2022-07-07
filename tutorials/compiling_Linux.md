@@ -16,7 +16,7 @@ Quick compilation guide
 ```
 $ git clone --recurse-submodules https://github.com/BrunoLevy/GraphiteThree.git
 $ cd GraphiteThree
-$ git submodule update --recursive --remote 
+$ git submodule update --recursive --remote
 $ ./configure.sh
 $ cd Build/Linux64-gcc-dynamic-Release
 $ make -j 8
