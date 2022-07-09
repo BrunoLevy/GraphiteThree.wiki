@@ -14,16 +14,24 @@ European Research Council (ERC): GOODSHAPE and VORPALINE.
 
 [Graphite project on github](https://github.com/BrunoLevy/GraphiteThree)
 
-Compiling
----------
-  - [Instructions for Linux](compiling_Linux)
-  - [Instructions for Windows](compiling_Windows)
-  - [Instructions for OS/X](compiling_MacOS)
+Installing
+----------
+  One can use the [Precompiled Windows binaries](https://brunolevy.github.io/GraphiteThree/Releases/Windows/index.html)
+  or compile Graphite from sources:
+  - [Compiling sources - Linux](compiling_Linux)
+  - [Compiling sources - Windows](compiling_Windows)
+  - [Compiling sources - OS/X](compiling_MacOS)
+
+Manuals and tutorials
+---------------------
+  - [Generalities](tutorials/generalities)
+
 
 Releases
 --------
-  - [Latest release](https://brunolevy.github.io/GraphiteThree/Releases/)
-  
+  - [Latest release (sources)](https://brunolevy.github.io/GraphiteThree/Releases/)
+  - [Precompiled Windows binaries](https://brunolevy.github.io/GraphiteThree/Releases/Windows/index.html)
+
 Programmer's reference manual
 -----------------------------
   - [Doxygen documentation](https://brunolevy.github.io/GraphiteThree/)
