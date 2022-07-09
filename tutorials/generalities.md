@@ -124,14 +124,36 @@ on them.
 
 ## Properties
 
+[[properties.png]]
+
+Each object has a set of graphic properties that indicate how it should be displayed.
+These properties can be changed either in the properties module (top right in the
+window by default) or by invoking the context menu in the object list.
+
+The `Apply to all` button copies the properties of the current object to all the
+objects of the same type.
+
+[[attributes.gif]]
+
+Meshes can have attributes attached to their vertices, edges, facets or cells. These
+attributes can be displayed by setting `painting` to `ATTRIBUTE` and selecting the
+attribute to be displayed in the pulldown menu. The minimum and maximum value mapped
+to the colormap can be selected. Push the `autorange` button to select them automatically.
+
+
+## Statistics
+
+[[statistics.gif]]
+
+The *Statistics* module displays an histogram of an attribute, and
+lets you select a range to be displayed.
+
 ## Toolbox
 
 ## Programs
 
-## Console
 
-## Statistics
 
-## GraphitePoint
+
 
 
