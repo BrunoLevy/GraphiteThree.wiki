@@ -1,18 +1,94 @@
 # Graphite user manual - generalities
 
+## Graphic user interface
+
 [[graphite_window.png]]
 
 The graphic user interface of Graphite has the following elements:
 
-- 1: *3D display area.* Use left mouse button to pan, wheel to zoom and right mouse button to rotate;
-- 2: *Object list.* Each object can be made visible or not (checkbox). Double-clicking on an object 
+- 1: **3D display area.** Use left mouse button to pan, wheel to zoom and right mouse button to rotate;
+- 2: **Object list.** Each object can be made visible or not (checkbox). Double-clicking on an object 
     makes it the only visible object. The `Home` button restores the default view. 
     Right-clicking on an object displays a context menu.
-- 3: *Modules.* Used to show/hide some elements of the graphic user interface. 
+- 3: **Modules.** Used to show/hide some elements of the graphic user interface. 
      Some modules have a context menu (right click).
-- 4: *Properties.* Visual properties of the selected objec (highlighted in the object list).
-- 5: *Toolbox.* Tools to interactively edit individual mesh elements.
-- 6: *Menu.* Commands are applied to the current object (highlited in the object list).
-- 7: *Camera.* Change camera properties (full-screen effect and clipping).
-- 8: *Terminal.* Displays output of commands. One can also type and run LUA commands.
+- 4: **Properties.** Visual properties of the selected objec (highlighted in the object list).
+- 5: **Toolbox.** Tools to interactively edit individual mesh elements.
+- 6: **Menu.** Commands are applied to the current object (highlited in the object list).
+- 7: **Camera.** Select camera pane here, and change camera settings (full-screen effect and clipping).
+- 8: **Terminal.** Displays output of commands. One can also type and run LUA commands.
     There is automatic completion with the `TAB` key.
+
+## File menu
+
+Supported file formats
+
+| extension | description                                                                             |
+|-----------|-----------------------------------------------------------------------------------------|
+| .xyz      | ASCII pointset                                                                          | 
+| .pdb      | Protein Data Base pointset                                                              |
+| .ply      | pointset and surface mesh, ASCII and binary                                             |
+| .stl      | triangulated mesh, ASCII and binary                                                     |
+| .mesh     | [Gamma mesh format](https://github.com/LoicMarechal/libMeshb) ASCII                     |
+| .meshb    | [Gamma mesh format](https://github.com/LoicMarechal/libMeshb) binary                    |
+| .obj      | Alias-Wavefront surface mesh                                                            |
+| .off      | Object file format                                                                      |
+| .tet      | Volume mesh format                                                                      |
+| .ovm      | [Open Volume Mesh](https://www.graphics.rwth-aachen.de/software/openvolumemesh/) format |
+| .msh      | [GMSH](https://gmsh.info/) format                                                       |
+| .geogram  | [geogram mesh format](https://github.com/BrunoLevy/geogram)                             |
+| .graphite | graphite scene (multiple objects and their graphic properties)                          |
+
+Graphite supports multiple file formats. It has two native file formats, `.geogram` and `.graphite`.
+- `.geogram` is the native file format of the underlying [geogram](https://github.com/BrunoLevy/geogram)
+   programming library. It is used to store a single mesh, with its attributes (values attached to vertices,
+   facets etc..).
+- `.graphite` files can store multiple objects of different types. They also store the application's state
+   (camera settings and graphic properties of all objects).
+
+The `File...` menu has the folowing commands
+- `Load...`: load an object, a scene or camera settings.
+- `Save current object as...`: the current object is the one that is highlighted in the object list.
+- `Save scene as...`: saves all the objects and their graphic attributes to a `.graphite` file.
+- `Save view as...`: saves the camera setting to a `graphite` file. This is useful for instance when
+   creating figures for a research article, to make sure you have the same camera settings for showing
+   different objects. The saved view can be restored by invoking `Load...`.
+
+## Preferences
+
+[[preferences.png]]
+
+Preferences are saved to the `graphite.ini` file in user's home
+directory whenever the `Save config` button is pressed. 
+The `graphite.ini` file also stores the current layout of the
+user interface. One can change it by dragging and docking dialogs
+around. 
+
+
+- **Appearance and rendering**
+
+  - Style: one of `Light`,`Dark`,`CorporateGrey`
+  - The `Restore default layout` resets the user interface in its 
+    default state
+
+- **Plugins**: list of plugins to be loaded on startup.
+
+- **Startup**: list of LUA scripts to be run on startup.
+
+- **Logger**: select logging messages to be displayed (or `*` for
+    everything) and logging messages to be excluded.
+
+- **FnKeys**: LUA scripts to be run when a key is pressed.
+
+- **Advanced**
+  - Keyboard navigation: navigate between text fields using `TAB`
+  - Dockable dialogs: dialogs can be dragged outside of Graphite
+    window (experimental). 
+  - Floating point exception and OpenGL exceptions: useful for
+    debugging.
+  - Multithreading and max number of threads
+  - GLUP profile: one of `auto`, `GLUPES2`, `GLUP150`, `GPUP440`. Corresponds
+    to the set of OpenGL shaders used under the hood. `auto` selects the
+    highest profile supported by the GPU. Select lower profile if problems are encountered.
+  
+
