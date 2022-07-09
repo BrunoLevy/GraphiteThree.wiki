@@ -24,7 +24,7 @@ Installing
 
 Manuals and tutorials
 ---------------------
-  - [Generalities](tutorials/generalities)
+  - [Generalities](generalities)
 
 
 Releases
