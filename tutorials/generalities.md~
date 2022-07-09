@@ -148,11 +148,26 @@ to the colormap can be selected. Push the `autorange` button to select them auto
 The *Statistics* module displays an histogram of an attribute, and
 lets you select a range to be displayed.
 
-
 ## Toolbox
+
+[[toolbox.png]]
+
+- *Camera pan tool* (hand): left button pans, right button rotates, wheel zooms.
+- *Object selection tool* (arrow): select objects by left-clicking on them.
+- *Light tool*: change light direction. Light direction is saved in `.graphite` files.
+- the other tools are for local mesh editing. 
 
 ## Programs
 
+Graphite includes a LUA interpreter. LUA scripts can do everything
+that the user does in Graphite (in fact, the user interface of
+Graphite is entirely implemented in LUA, take a look in the LUA files
+in the `lib` subdirectory if you are curious). The *Programs* module
+is a small editor that can be used to develop LUA or Python scripts 
+for Graphite.
+It has automatic completion (using the `TAB` key) and programmer's 
+help (hover the cursor on an object's name to see what the object 
+can do). 
 
 
 
