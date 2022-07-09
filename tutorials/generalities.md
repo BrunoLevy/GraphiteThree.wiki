@@ -98,4 +98,40 @@ around.
     highest profile supported by the GPU. Select lower profile if problems 
     are encountered (some OpenGL drivers are buggy).
   
+## Modules
+
+The *Modules* pane lets you select which modules you want to display.
+You can make the changes persistent by pushing the `Save config.` button
+of the *Preferences* window.
+Some modules have a context menu that you can invoke by right-clicking
+on them.
+
+## Camera
+
+[[camera.gif]]
+
+- `auto focus` if set, then the `Home` button focuses on the selected
+  object (instead of the whole scene).
+- `draw selected only` shows only the current object
+- background colors can be changed
+- `effect`: one of `Plain` (no effect), `SSAO` (screen space ambient
+  occlusion, generates nice shadows) and `UnsharpMasking` (cartoon
+  rendering). A default effect can be selected in the *Preferences*.
+- `clipping`: as shown on the small video, one can chose different 
+  clipping modes (default OpenGL, whole cells, draw only straddling
+  cells, or slice cells). The clipping state is saved in `.graphite`
+  files.
+
+## Properties
+
+## Toolbox
+
+## Programs
+
+## Console
+
+## Statistics
+
+## GraphitePoint
+
 
