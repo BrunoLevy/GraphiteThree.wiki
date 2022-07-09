@@ -68,6 +68,12 @@ around.
 - **Appearance and rendering**
 
   - Style: one of `Light`,`Dark`,`CorporateGrey`
+
+  - One can customize the layout of Graphite, by dragging and docking
+    dialogs. Then push `Save config` to make changes permanent (they
+    are stored in `graphite.ini`.
+[[edit_graphite_gui.gif]]
+
   - The `Restore default layout` resets the user interface in its 
     default state
 
