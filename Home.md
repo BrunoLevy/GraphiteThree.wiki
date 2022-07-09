@@ -20,6 +20,14 @@ Compiling
   - [Instructions for Windows](compiling_Windows)
   - [Instructions for OS/X](compiling_MacOS)
 
+Releases
+--------
+  - [Latest release](https://brunolevy.github.io/GraphiteThree/Releases/)
+  
+Programmer's reference manual
+-----------------------------
+  - [Doxygen documentation](https://brunolevy.github.io/GraphiteThree/)
+
 References
 ----------
  - [Projects and publications with geogram/Graphite](https://github.com/BrunoLevy/geogram/wiki/Publications)
