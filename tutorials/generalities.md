@@ -1,4 +1,4 @@
-# Graphite user manual - generalities
+# Generalities on Graphite
 
 ## Graphic user interface
 
