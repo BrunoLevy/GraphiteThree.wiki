@@ -110,6 +110,8 @@ around.
   - `OGF::LuaGrob` for objects that execute a chunk of LUA script. More on this
     in the (upcoming) [Graphite scripting tutorial](scripting).
 
+The scene menu can also be invoked from a right click on the Scene module.
+
 ## Modules
 
 The *Modules* pane lets you select which modules you want to display.
@@ -133,6 +135,13 @@ on them.
   clipping modes (default OpenGL, whole cells, draw only straddling
   cells, or slice cells). The clipping state is saved in `.graphite`
   files.
+
+The camera module has a context menu (right click) with the same
+options, and with:
+- `File/load...`: restore a viewpoint from  a `.graphite` camera file;
+- `Save snapshot as...`: save an image of the rendering area (this
+  does not include the elements of the graphic interface);
+- `Save view as...`: saves the camera viewpoint to a `.graphite` file.
 
 ## Properties
 
