@@ -24,6 +24,8 @@ or (for programmers) compile Graphite from sources:
   - [Compiling sources - Windows](compiling_Windows)
   - [Compiling sources - OS/X](compiling_MacOS)
 
+There is no precompiled package (yet) for Linux and OS/X.
+
 Manuals and tutorials
 ---------------------
   - [Generalities](generalities)

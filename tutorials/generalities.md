@@ -97,7 +97,19 @@ around.
     to the set of OpenGL shaders used under the hood. `auto` selects the
     highest profile supported by the GPU. Select lower profile if problems 
     are encountered (some OpenGL drivers are buggy).
-  
+
+## Scene menu
+
+- The `show all`, `hide all` and `delete all` entries are obvious.
+- The `create object` has a `type` argument that deserves some explanations:
+  Graphite supports objects of multiple types, and is extendable through
+  plugins. Built-in types include:
+  - `OGF::MeshGrob` for pointsets, surfacic, tetrahedral or hybrid volumetric
+    meshes. It is what most users use all the time;
+  - `OGF::VoxelGrob` for 2D or 3D grids of pixels/voxels;
+  - `OGF::LuaGrob` for objects that execute a chunk of LUA script. More on this
+    in the (upcoming) [Graphite scripting tutorial](scripting).
+
 ## Modules
 
 The *Modules* pane lets you select which modules you want to display.
@@ -167,7 +179,7 @@ is a small editor that can be used to develop LUA or Python scripts
 for Graphite.
 It has automatic completion (using the `TAB` key) and programmer's 
 help (hover the cursor on an object's name to see what the object 
-can do). See the (upcoming) *Graphite scripting* tutorial for
+can do). See the (upcoming) [Graphite scripting tutorial](scripting) for
 more details.
 
 
