@@ -17,7 +17,9 @@ European Research Council (ERC): GOODSHAPE and VORPALINE.
 Installing
 ----------
   - [Installing for Windows](installing_Windows)
-  or (for programmers) compile Graphite from sources:
+  
+or (for programmers) compile Graphite from sources:
+
   - [Compiling sources - Linux](compiling_Linux)
   - [Compiling sources - Windows](compiling_Windows)
   - [Compiling sources - OS/X](compiling_MacOS)
