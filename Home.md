@@ -16,8 +16,8 @@ European Research Council (ERC): GOODSHAPE and VORPALINE.
 
 Installing
 ----------
-  One can use the [Precompiled Windows binaries](https://brunolevy.github.io/GraphiteThree/Releases/Windows/index.html)
-  or compile Graphite from sources:
+  - [Installing for Windows](installing_Windows)
+  or (for programmers) compile Graphite from sources:
   - [Compiling sources - Linux](compiling_Linux)
   - [Compiling sources - Windows](compiling_Windows)
   - [Compiling sources - OS/X](compiling_MacOS)
