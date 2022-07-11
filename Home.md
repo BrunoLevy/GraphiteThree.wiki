@@ -29,6 +29,7 @@ There is no precompiled package (yet) for Linux and OS/X.
 Manuals and tutorials
 ---------------------
   - [Generalities](generalities)
+  - [Pointset processing and reconstruction](Points)
   - [Example data](Data)  
   - [Mesh commands reference](Mesh)
 
