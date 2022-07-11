@@ -14,7 +14,7 @@ remove. For instance, the raw armadillo from Stanford scanning
 archives is surrounded by a cloud of outliers.
 
 Invoke the command `Points/preprocessing/detect outliers`. It finds
-the outliers by detecting  points that have their `nb` nearest neighbors
+the outliers by detecting  points that have one of their `nb` nearest neighbors
 further away than `radius`. Detected outliers are displayed as red dots.
 Depending on the dataset, you may need to play a bit with the parameters.
 For the Armadillo, default parameters miss a couple of points, so use

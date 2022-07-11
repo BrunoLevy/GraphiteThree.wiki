@@ -256,7 +256,7 @@
 
 ## Misc
 
-- `Surface/project_on_surface` : Projects a mesh onto a surface
+- `Surface/project_vertices_on_surface` : Projects a mesh onto a surface
 
   | arg name | type | default value | description | 
   |----------|------|---------------|-------------| 
@@ -360,17 +360,6 @@
   | image | OGF::NewImageFileName | colors.png | filename of the generated normal map. |
   | nb_dilate | unsigned int | 2 | number of dilations |
   | attribute | std::string | tex_coord | the name of the facet corner attribute that stores texture coordinates. |
-
-
-
-
-## Misc
-
-- `Surface/project_vertices_on_surface` : Projects the vertices of a mesh onto a surface.
-
-  | arg name | type | default value | description | 
-  |----------|------|---------------|-------------| 
-  | surface | OGF::MeshGrobName | N/A | N/A |
 
 
 
