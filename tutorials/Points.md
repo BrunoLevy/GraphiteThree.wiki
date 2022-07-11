@@ -23,9 +23,19 @@ For the Armadillo, default parameters miss a couple of points, so use
 Once you are happy with the result, invoke `Points/delete selected points`.
 
 [[manual_select.gif]]
+
 If tuning the parameters is hard, you may also manually pick some
-points, using the `select vertex` tool.
+points, using the `select vertex` tool. Use the left button to select
+a point, and the right button to unselect.
 
 ## Pointset smoothing
+
+[[pointset_smoothing.png]]
+
+Scanned pointsets are often a bit noisy (left image), due to small
+registration errors or simply to noise in the acquisition process. To
+smooth-out this noise, use `Points/Preprocessing/smooth point set`. It
+iteratively projects each point onto a plane fit to its `nb_neighbors`
+nearest neighbors. In the present example, we used `nb_neighbors`=45.
 
 
