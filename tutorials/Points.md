@@ -38,4 +38,16 @@ smooth-out this noise, use `Points/Preprocessing/smooth point set`. It
 iteratively projects each point onto a plane fit to its `nb_neighbors`
 nearest neighbors. In the present example, we used `nb_neighbors`=45.
 
+## Surface reconstruction
 
+[[reconstruction.png]]
+
+Graphite has two surface reconstruction methods:
+
+- SSSR (Simple and Scalable Surface Reconstruction), that uses the existing
+  points to create a triangulated mesh;
+
+- Poisson Surface Reconstruction (by Misha Kahzdan), that uses an octree.
+
+In addition, it also has 2D Delaunay, for reconstructing surfaces from
+digital elevation models or airborne LIDAR data.
