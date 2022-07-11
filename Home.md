@@ -29,7 +29,7 @@ There is no precompiled package (yet) for Linux and OS/X.
 Manuals and tutorials
 ---------------------
   - [Generalities](generalities)
-
+  - [Mesh commands reference](Mesh)
 
 Releases
 --------
