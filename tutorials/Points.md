@@ -61,17 +61,35 @@ digital elevation models or airborne LIDAR data.
 [[https://github.com/BrunoLevy/geogram/wiki/tutorials/Recon_horse_compare.png]]
 
 It all depends on the data, this is the reason why we keep both
-methods in Geogram.  For the Armadillo pointset (top image), there are
+methods in Graphite/Geogram.  For the Armadillo pointset (top image), there are
 some registration errors and remaining outliers. Poisson
 reconstruction does a good job for smoothing the problematic points
 without losing geometric details, whereas Co3Ne reconstruction, that
 has no choice than using the existing points, exhibits some
 artifacts. For the Horse pointset (bottom image), the pointset is
 clean, but has a huge variation of density. This causes bulges in
-Poisson reconstruction, whereas Co3Ne reconstruction nicely
+Poisson reconstruction, whereas SSSR/Co3Ne reconstruction nicely
 interpolates the pointset.
 
-# References
+## Sampling Surfaces and Volumes
+
+[[sampling.png]]
+
+Graphite has commands to generate a regular point sampling on a
+surface (`Points/Sampling/sample surface`) and in a volume
+(`Points/Sampling/sample volume`). For volume sampling, the mesh needs
+to be tetrahedralize (use `Volume/tet meshing`).
+
+## Estimating pointset density
+
+[[estimate_density.gif]]
+
+One can estimate the density of a pointset by counting the number of
+points in spheres of a given `radius` centered on each point. It is
+useful to show the zones of the pointset that are undersampled (often
+the top and the bottom, like in the video).
+
+## References
 
 - [Graphite pointset commands reference](https://github.com/BrunoLevy/GraphiteThree/wiki/Mesh#points)
 - [Geogram programmer's tutorial on pointsets](https://github.com/BrunoLevy/geogram/wiki/Reconstruction) (see also references herein)
