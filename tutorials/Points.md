@@ -44,10 +44,34 @@ nearest neighbors. In the present example, we used `nb_neighbors`=45.
 
 Graphite has two surface reconstruction methods:
 
-- SSSR (Simple and Scalable Surface Reconstruction), that uses the existing
-  points to create a triangulated mesh;
+- SSSR/Co3Ne (Simple and Scalable Surface Reconstruction),
+  that uses the existing
+  points to create a triangulated mesh. Note: by default, SSSR does one
+  iteration of pointset smoothing before reconstruction (can be deactivated
+  in the advanced parameters). 
 
-- Poisson Surface Reconstruction (by Misha Kahzdan), that uses an octree.
+- Poisson Surface Reconstruction (by Misha Kahzdan), that uses an octree. 
 
 In addition, it also has 2D Delaunay, for reconstructing surfaces from
 digital elevation models or airborne LIDAR data.
+
+Which is best, Co3Ne or Poisson ?
+---------------------------------
+
+[[https://github.com/BrunoLevy/geogram/wiki/tutorials/Recon_arma_compare.png]]
+[[https://github.com/BrunoLevy/geogram/wiki/tutorials/Recon_horse_compare.png]]
+
+It all depends on the data, this is the reason why we keep both
+methods in Geogram.  For the Armadillo pointset (top image), there are
+some registration errors and remaining outliers. Poisson
+reconstruction does a good job for smoothing the problematic points
+without losing geometric details, whereas Co3Ne reconstruction, that
+has no choice than using the existing points, exhibits some
+artifacts. For the Horse pointset (bottom image), the pointset is
+clean, but has a huge variation of density. This causes bulges in
+Poisson reconstruction, whereas Co3Ne reconstruction nicely
+interpolates the pointset.
+
+# References
+
+- [Geogram programmer's tutorial on pointsets](https://github.com/BrunoLevy/geogram/wiki/Reconstruction) (see also references herein)
