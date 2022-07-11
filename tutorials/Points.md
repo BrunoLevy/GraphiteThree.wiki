@@ -55,8 +55,7 @@ Graphite has two surface reconstruction methods:
 In addition, it also has 2D Delaunay, for reconstructing surfaces from
 digital elevation models or airborne LIDAR data.
 
-Which is best, Co3Ne or Poisson ?
----------------------------------
+### Which is best, Co3Ne or Poisson ?
 
 [[https://github.com/BrunoLevy/geogram/wiki/tutorials/Recon_arma_compare.png]]
 [[https://github.com/BrunoLevy/geogram/wiki/tutorials/Recon_horse_compare.png]]
@@ -74,4 +73,5 @@ interpolates the pointset.
 
 # References
 
+- [Graphite pointset commands reference](https://github.com/BrunoLevy/GraphiteThree/wiki/Mesh#points)
 - [Geogram programmer's tutorial on pointsets](https://github.com/BrunoLevy/geogram/wiki/Reconstruction) (see also references herein)
