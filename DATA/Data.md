@@ -8,8 +8,7 @@
 
 [[bimba.png]]
 
--
-[bimba.ply](https://github.com/BrunoLevy/GraphiteThree/wiki/DATA/bimba.ply) (from Aim@Shape shape repository)
+- [bimba.ply](https://github.com/BrunoLevy/GraphiteThree/wiki/DATA/bimba.ply) (from Aim@Shape shape repository)
    *multiple overlapping range images with their connectivity*.
 
 
