@@ -34,6 +34,8 @@ _Note: please take care of reviewing and respecting the license / terms of use f
 
 - [University of Konstanz](https://www.mmsp.uni-konstanz.de/research/projects/completed-research-projects/3d-surface-acquisition/models/)
 
+- [Smithsonian](https://3d.si.edu/)
+
 ### Companies
 
 - [Artec](https://www.artec3d.com/fr/3d-models/ply)
@@ -44,3 +46,6 @@ _Note: please take care of reviewing and respecting the license / terms of use f
 
 - [Ten24](https://ten24.info/sample-scan/)
 
+### Misc
+
+- [Thingyverse](https://www.thingiverse.com/)
