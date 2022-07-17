@@ -18,4 +18,6 @@ $ make -j 8
 
 Graphite is generated in the `bin/` subdirectory.
 
+*Note:* The third command (`git submodule update ...`) is optional. It gets
+the latest version of the submodules.
 
