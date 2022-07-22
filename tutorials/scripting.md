@@ -15,13 +15,15 @@ the functions supported by this object. As shown in the
 small video above, it makes it very easy to quickly write programs, by pushing
 `<tab>` and hovering the code.
 
-*Note* Completion and help bubble works for objets that are already constructed, hence
-you may want to run your code (`<F5>`) often to be able to use autocompletion. Sometimes
-it will be useful to only execute a part of your program (for instance, just the new line
-or block you just typed). If there is a text selection, `<F5>` only runs the selected text
-(to create a text selection, use the mouse, or use `<shift><right arrow>`).
+*Note* Completion and help bubble works for objets that are already
+constructed, hence you may want to run your code (`<F5>` or 'play'
+icon) often to be able to use autocompletion. Sometimes it will be
+useful to only execute a part of your program (for instance, just the
+new line or block you just typed). If there is a text selection,
+`<F5>` only runs the selected text (to create a text selection, use
+the mouse, or use `<shift><right arrow>`).
 
-# Scripting the Graphite scene-graph in LUA
+## Scripting the Graphite scene-graph in LUA
 
 By default, Graphite scripting language is LUA. Refer to
 [https://www.lua.org/docs.html](LUA documentation) for general information
@@ -96,3 +98,120 @@ The programs module has an `Examples...` menu, with some scripts in different la
 the example `Examples.../Lua/useful_tips.lua` shows more examples for scripting the
 scene-graph.
 
+## Manipulating the elements of a mesh in a script
+
+### creating vertices, triangles and quads
+
+With Graphite scripting, you can do everything that you can do from the interface,
+and you can do also much more ! It is possible to directly modify the elements of
+a mesh, through the `MeshEditor` interface. Create a `MeshEditor` with:
+
+```
+   E = S.I.Editor
+```
+
+Then you can create vertices with `E.create_vertex(x,y,z)`, triangular facets
+with `E.create_triangle(i,j,k)` (note that indices start from 0), and quadrangular
+facets with `E.create_quad(i,j,k,l)`. Refer to `Examples.../Lua/mesh_editor_simple.lua`
+and to `Examples.../Lua/mesh_editor_plotter.lua`.
+
+### changing vertices coordinates
+
+The `MeshEditor` gives you also a low-level access to the mesh attributes (including
+vertices coordinates). To access point coordinates,
+use `XYZ = E.find_attribute('vertices.point')`. By hovering it, you will see it is an
+object of type `OGF::NL::Vector`. Then you can modify point coordinates as follows:
+```
+    for v=0,E.nb_vertices-1 do
+       XYZ[3*v  ] = ...
+       XYZ[3*v+1] = ...
+       XYZ[3*v+2] = ...
+    end
+```
+(the x,y,z coordinates of vertex v are stored at `XYZ[3*v]`,`XYZ[3*v+1]` and `XYZ[3*v+2]` respectively).
+
+By hovering `XYZ`, you will see it has:
+
+- `dimension` (=3), because we have 3d points
+- `size`, the number of points
+- `nb_elements` = `size` * `dimension`, total number of coordinates in the vector
+
+It also knows the type of the elements through `XYZ.element_meta_type` (if you type
+it and hover it, you will see it is an instance of `OGF::MetaBuiltinType` with
+`name` = `double`).
+
+See `Examples.../Lua/randomize.lua` (create a sphere then run the script).
+
+### creating and changing mesh attributes
+
+Similarly to vertices coordinates, arbitrary attributes and vertices selection
+can be created and modified in a script. Refer to `Examples.../Lua/mesh_editor_attributes.lua`.
+
+## Solving linear systems in LUA
+
+We have seen in the previous section about mesh attributes that there is an `NL::Vector` type
+that can be scripted in LUA. Then, you probably guessed what comes next, of course, `NL::Matrix`
+(that represents a sparse matrix). It is possible to create a vector using `NL.create_vector(dim)`
+where `dim` corresponds to the number of components of the vector, and a matrix using
+`NL.create_matrix(m,n)` where `m` and `n` denote the number of rows and the number of columns
+respectively.
+
+Individual coefficients of a vector `v` can be accessed and modified through `v[.]` (with indices
+that start from 0). A coefficient can be added to a matrix using `M.add_coefficient(i,j,val)`. Note
+that if the matrix already has a coefficient `(i,j)`, then `val` will be added to the previously
+stored value.
+
+Refer to `Examples.../Lua.linear_algebra.lua`.
+
+## Scripts with graphic user interface
+
+As said before, the graphic user interface of Graphite is completely written in LUA, and uses under
+the hood the excellent "Dear Imgui".
+
+It is very easy to add a "module" to Graphite, that is, something that appears in the list on the left,
+with a dialog that can be shown or hidden.
+
+In Graphite, each module is impemented as a dictionary, with the following attributes:
+
+| name             | description                                                               |
+|------------------|---------------------------------------------------------------------------|
+| name             | name to be used in the modules list                                       |
+| visible          | visibility of the dialog                                                  |
+| draw_window      | function to draw the GUI and handle the events                            |
+| x,y,w,h          | optional, initial coordinates of the dialog                               |
+| icon             | optional, icon                                                            |
+| menubar          | optional, true if a menubar should be drawn, then one defines draw_menu() |
+
+Let us add a module to graphite ! So we define a new module...
+
+```
+   my_dialog = {}
+   my_dialog.visible = true
+   my_dialog.name = 'My dialog'
+   function my_dialog.draw_window()
+      imgui.Text('Hello, world')
+   end
+
+```
+...and we register it to Graphite:
+
+```
+   graphite_main_window.add_module(my_dialog)
+```
+
+Let us do something more interesting, add a button that does something:
+
+```
+   function my_dialog.draw_window()
+      imgui.Text('Hello, world')
+      if imgui.Button('Click me') then
+        print('button pushed')
+      end
+   end
+```
+
+The commented source is in `Examples.../Lua/dialog.lua`
+
+More information about "Dear Imgui" [here](https://github.com/ocornut/imgui).
+You can also take a look at the sources of Graphite's GUI in the `lib` subdirectory
+to see examples of how doing this or that.
