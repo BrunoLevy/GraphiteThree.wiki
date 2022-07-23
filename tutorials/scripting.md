@@ -213,6 +213,40 @@ Let us do something more interesting, add a button that does something:
 
 The commented source is in `Examples.../Lua/dialog.lua` (in the menu of the text editor).
 
-More information about "Dear Imgui" [here](https://github.com/ocornut/imgui).
+The way to do things in ImGui is particular: the same function draws the GUI and handles
+the events. For instance, when you do `if imgui.Button('Click me') then ...`, it both
+draws the button and detects when it is pushed. As you will notice, writing a GUI this
+way is _very convenient_ ! In particular, you no longer need to maintain a state, to
+construct widgets and event handlers, to maintain coherence between them. The GUI is
+_dynamically_ constructed and handled by a simple function. It also makes it easier to
+show and hide elements of the GUI dynamically, in function of the context (for instance,
+do not display the GUI for facets and volumetric cells for a mesh that only has points).
+
+More information about "Dear Imgui":
+ - [Dear imgui documentation](https://github.com/ocornut/imgui#readme).
+ - [imgui_demo.cpp](https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp)
+    (heavily commented program, nearly a "programmer's guide")
+
+*Note* to run Dear Imgui with LUA, Graphite uses
+[https://github.com/patrickriordan/imgui_lua_bindings](bindings). There is a little
+"gotcha": some functions of ImGui use "by-reference" arguments, such as
+`bool ImGui::InputInt(const char* label, int* v)` that takes a pointer to the
+integer currently edited. In C++, you will write something like:
+```
+   if(ImGui::InputInt("my label", &val) {
+      ...
+   }
+```
+However, LUA only supports "by-value" function arguments.
+For functions that have "by-reference" arguments, the LUA binding will take the integer
+as an argument, and return it. Note that LUA functions can return multiple values,
+so we will have something like:
+```
+    pushed,val = imgui.InputInt('my label',val)
+    if pushed then
+       ...
+    end
+```
+
 You can also take a look at the sources of Graphite's GUI in the `lib` subdirectory
 to see examples of how doing this or that.
