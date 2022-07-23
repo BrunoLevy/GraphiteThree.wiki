@@ -5,11 +5,12 @@ Python using the `gompy` plugin.
 
 [[text_editor.gif]]
 
-Graphite has a `</> Programs` module. It is a text editor that can be used to write
+Graphite has a `Programs` module. It is a text editor that can be used to write
 simple programs. It is a bit basic as an editor, but the big advantage is that it
 is completely aware of what Graphite can do, so it has automatic completion (using
 the `<tab>` key) and help bubbles: if you hover a function with the mouse it will
-display what the function does and what are its arguments, if you do that twice
+display what the function does and what are its arguments, if you push `<tab>`, it
+will autocomplete the name of the function, if you push it twice
 it will write the default arguments, and if you hover an object it will list all
 the functions supported by this object. As shown in the
 small video above, it makes it very easy to quickly write programs, by pushing
@@ -26,7 +27,7 @@ the mouse, or use `<shift><right arrow>`).
 ## Scripting the Graphite scene-graph in LUA
 
 By default, Graphite scripting language is LUA. Refer to
-[https://www.lua.org/docs.html](LUA documentation) for general information
+[LUA documentation](https://www.lua.org/docs.html) for general information
 about the LUA language. The remainder of this tutorial will focus on Graphite
 specific functions.
 
@@ -113,7 +114,7 @@ a mesh, through the `MeshEditor` interface. Create a `MeshEditor` with:
 Then you can create vertices with `E.create_vertex(x,y,z)`, triangular facets
 with `E.create_triangle(i,j,k)` (note that indices start from 0), and quadrangular
 facets with `E.create_quad(i,j,k,l)`. Refer to `Examples.../Lua/mesh_editor_simple.lua`
-and to `Examples.../Lua/mesh_editor_plotter.lua`.
+and to `Examples.../Lua/mesh_editor_plotter.lua` (in the menu of the text editor).
 
 ### changing vertices coordinates
 
@@ -140,7 +141,7 @@ It also knows the type of the elements through `XYZ.element_meta_type` (if you t
 it and hover it, you will see it is an instance of `OGF::MetaBuiltinType` with
 `name` = `double`).
 
-See `Examples.../Lua/randomize.lua` (create a sphere then run the script).
+See `Examples.../Lua/randomize.lua` (in the menu of the text editor), create a sphere then run the script.
 
 ### creating and changing mesh attributes
 
@@ -161,7 +162,7 @@ that start from 0). A coefficient can be added to a matrix using `M.add_coeffici
 that if the matrix already has a coefficient `(i,j)`, then `val` will be added to the previously
 stored value.
 
-Refer to `Examples.../Lua.linear_algebra.lua`.
+Refer to `Examples.../Lua.linear_algebra.lua` (in the menu of the text editor).
 
 ## Scripts with graphic user interface
 
@@ -210,7 +211,7 @@ Let us do something more interesting, add a button that does something:
    end
 ```
 
-The commented source is in `Examples.../Lua/dialog.lua`
+The commented source is in `Examples.../Lua/dialog.lua` (in the menu of the text editor).
 
 More information about "Dear Imgui" [here](https://github.com/ocornut/imgui).
 You can also take a look at the sources of Graphite's GUI in the `lib` subdirectory
