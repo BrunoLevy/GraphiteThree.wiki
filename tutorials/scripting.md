@@ -286,7 +286,6 @@ program that displays a yellow sphere. Now push `<F5>` (or the
 `play` icon) and you will see the sphere.
 
 See also `Examples.../Lua/LuaGrob/` in the menu of the text editor.
-[[clock.gif]]
 - `clock.lua` displays an analog clock
 - `color_spheres.lua` displays a 3d array of spheres with different colors
 
