@@ -250,3 +250,48 @@ so we will have something like:
 
 You can also take a look at the sources of Graphite's GUI in the `lib` subdirectory
 to see examples of how doing this or that.
+
+### Drawing things in the graphic user interface
+
+[[custom_rendering.gif]]
+
+Dear ImGui has functions to directly draw 2D graphics in the GUI. These functions
+are also callable from LUA. See `Examples.../Lua/custom_rendering.lua` for an
+example. 
+
+The `Statistics` module of Graphite is completely implemented in LUA, using
+both Dear ImGui's custom rendering API and the `Editor` interface of the
+`OGF::MeshGrob` object to access the attributes. It is implemented in
+[lib/histogram.lua](https://github.com/BrunoLevy/GraphiteThree/blob/main/lib/histogram.lua).
+
+## Graphite Lua objects `OGF::LuaGrob`
+
+[[lua_grob.png]]
+
+For displaying 3D graphics, Graphite uses under the hood the
+[GLUP](https://github.com/BrunoLevy/geogram/wiki/GLUP) API, that
+re-implements the old-fashioned (but easy-to-used) OpenGL 2.x fixed
+functionality pipeline using modern OpenGL 3.x. In addition, it
+has volumetric primitives, automatic normal generation, advanced
+clipping modes, full-screen effects, automatic wireframe rendering
+and much more !
+
+In Graphite, it is possible to create `OGF::LuaGrob` objects, that
+only contain a LUA script that will be executed each time the object
+should be displayed.
+
+To create a new `OGF::LuaGrob`, in the text editor, use
+`File.../New.../LuaGrob shader`. It will create an example
+program that displays a yellow sphere. Now push `<F5>` (or the
+`play` icon) and you will see the sphere.
+
+See also `Examples.../Lua/LuaGrob/` in the menu of the text editor.
+[[clock.gif]]
+- `clock.lua` displays an analog clock
+- `color_spheres.lua` displays a 3d array of spheres with different colors
+
+`LuaGrob` objects are saved with the scene, in `.graphite` files. They can
+contain a "shader" (that is, a Lua function executed each time the object
+should be displayed) and normal Lua code (that can be automatically executed
+when the scene is loaded).
+
