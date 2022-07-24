@@ -88,9 +88,75 @@ a structure ?
 - To have more precision, what if we used an *infinite* number of points in the initial condition ?
 - But _wait a minute_, won't it cost an *infinite* amount of time ?
 
+[[transport_discret_5.gif]]
+
+In fact, the structure that you have seen more and more clearly is a
+well-defined geometric object, called a Laguerre diagram (white
+lines).  And with GEOGRAM, it is possible to compute this geometric
+object exactly (see GEOGRAM tutorials [here](https://github.com/BrunoLevy/geogram/wiki/Delaunay2D) and
+[here](https://github.com/BrunoLevy/geogram/wiki/Delaunay3D)).
+Not only it is more precise, but also it is much much faster !
+
+[[voronoi.gif]]
+
+- A Laguerre diagram is a bit like a Voronoi diagram
+- OK but what's a Voronoi diagram ?
+- Well, let's say it is what you obtain in a Petri dish when bacterium colonies grow from some locates
+ (and stop growing as soon as they meet a bacterium from another species).
+
+[[voronoi_cones.gif]]
+
+A Voronoi diagram can also be defined as what one sees when looking at a family of cones from below.
+
+[[voronoi_sq_distance.gif]]
+
+You'll see the same diagram if you replace "distance" with "squared
+distance" in the formula of the cones (because "square" is a
+monotonous function).
+
+[[power_1.gif]]
+
+Now let us see what happens when we shift one of the paraboloids along the Z axis...
+
+[[power_2.gif]]
+
+Now if you look at that from above, and keep playing
+with the Z offset of the paraboloids, what you see is like a Voronoi
+diagram that has "tunable" cells (the "tuning buttons" are the Z
+offsets). It is called a Laguerre diagram.
+
+With these "tuning buttons", you can change the size of the cells. But
+how can you tune them in such a way that all the cells have prescribed
+volumes ?  The good news is that there is a theorem (Yann Brenier's
+polar factorization) that tells you that it is possible
+
+... and this theorem can be turned into an efficient algorithm !  When
+you "translate" the math into physics, then you figure out that the
+"tuning buttons" associated with each cell correspond to the
+gravitational potential.
+
+By playing with a similar problem (Lloyd relaxation),
+[we could prove](https://hal.archives-ouvertes.fr/inria-00547936/)
+that the objective function to be optimized in order to find the value
+of the "tuning buttons" is very regular (it has continuous second
+order derivatives), hence a Newton-like algorithm is possible !
+
+Jun Kitagawa, Quentin Merigot and Boris Thibert found [a way of
+finding the descent parameter](https://arxiv.org/abs/1603.05579), with
+proven convergence.
+
+[[EUR_2d.gif]]
+
+Here is a 2D visualization. In 2D, one can visualize also the
+reconstructed gravitational potential (that corresponds to the
+Legendre transform of the "tuning buttons" attached to the
+points). The displacement corresponds to the gradient of this
+potential.
 
 # References and links
 
 - [Twitter thread](https://twitter.com/BrunoLevy01/status/1534074335962574848)
 - [Physics Magazine](https://physics.aps.org/articles/v15/75)
 - [Physical Review Letters](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.128.201302)
+- [Recorded Course on OT at Symposium on Geometry Processing 2018](https://www.youtube.com/watch?v=pKQJujt7Kbs&t=5284s)
+- [Slides of the course](https://fr.slideshare.net/BrunoLevy4/course-on-optimal-transport?next_slideshow=1)
