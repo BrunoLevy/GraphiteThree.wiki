@@ -153,9 +153,9 @@ there is more: did you know that you can *translate* a Laguerre diagram
 by an arbitrary vector just by changing the weights ?
 
 The Laguerre cell associated with a point is defined by:
-<img src="https://render.githubusercontent.com/render/math?math=
+```math
    Lag_i = \{ {\bf x} | \| {\bf x} - {\bf x}_i \|^2 - w_i <  \| {\bf x} - {\bf x}_j \|^2 - w_j  \forall j \neq i \}
-"/>
+```
 
 
 
