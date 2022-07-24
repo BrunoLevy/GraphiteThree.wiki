@@ -10,7 +10,6 @@ In this tutorial, you will learn:
 # Intuition
 
 [[arma_sphere.gif]]
-
 Optimal Transport is a mathematical theory that studies ways of
 deforming shape A (here an "armadillo") into shape B (here a sphere)
 while minimizing some definition of "effort".
@@ -25,17 +24,20 @@ In some cases, Optimal Transport and the principle of least action are
 mathematicians used it to "turn back time in the Universe" (see
 [this article published in Nature](https://arxiv.org/abs/astro-ph/0109483)).
 
-[[z0.png]] At that time, their methods worked like that: Suppose you
+[[z0.png]]
+At that time, their methods worked like that: Suppose you
 have a map of the Universe, with the positions of all the
 galaxies. What you want to do is "going back in time", and find the
 trajectories of all the galaxies, from the origin to now.
 
-[[zinfty.png]] It is supposed that at earlier times, the Universe was
+[[zinfty.png]]
+It is supposed that at earlier times, the Universe was
 much densier, hotter and homogeneous. So we are going to suppose (for
 now) that all galaxies were intially arranged regularly, for instance
 on a regular grid, like in the image above.
 
-[[coupling.png]] Now the question is knowing which galaxy went where,
+[[coupling.png]]
+Now the question is knowing which galaxy went where,
 or which "point on the grid" (blue points) corresponds to which "data
 point" (red point), how can we do that ?
 
