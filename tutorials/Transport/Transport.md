@@ -15,6 +15,8 @@ Optimal Transport is a mathematical theory that studies ways of
 deforming shape A (here an "armadillo") into shape B (here a sphere)
 while minimizing some definition of "effort".
 
+[[lightning.png]]
+
 It has some close connections with the "principle of least action" in
 physics. This principle says that "electricity takes the shortest
 path", and also much more general things. It resembles "minimizing the
@@ -58,9 +60,33 @@ One possible way of doing that is testing all configurations. There
 are `n!` of them, not feasible in practice. Fortunately, there is an
 algorithm that works in `n^2log(n)` [Bertsekas's
 auctions](https://web.mit.edu/dimitrib/www/Auction_Encycl.pdf). It is
-what was used in the 2000's
+what was used in the 2000's.
 
-_WIP_
+[[transport_discret1.gif]]
+
+Then you can reconstruct the following
+motion for your galaxies. Nice ! But the initial location of the
+galaxies on a grid is not super realistic... How can we gain more
+precision ?
+
+[[transport_discret2.gif]]
+
+We could use 4 points at the initial condition for 1 data point, then
+we will model more accurately the small patch of matter that collapsed
+to form each galaxy.
+
+[[transport_discret3.gif]]
+
+Why stopping there ? Let us use 16 points per data point for more precision !
+
+[[transport_discret4.gif]]
+
+Even more precise ! But `n^2 log(n)` starts to weight something (it
+will be even worse in 3D).  But take a close look at it, don't you see
+a structure ?
+
+- To have more precision, what if we used an *infinite* number of points in the initial condition ?
+- But _wait a minute_, won't it cost an *infinite* amount of time ?
 
 
 # References and links
