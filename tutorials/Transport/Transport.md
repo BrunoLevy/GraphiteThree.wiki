@@ -13,7 +13,10 @@ In this tutorial, you will learn:
 - what is *semi-discrete* optimal transport
 - how to program your own semi-discrete optimal transport at home
 
+# Overview
+
 - [Introduction](Transport_intro)
+- [How to program your own semi-discrete OT](Transport_program)
 
 # References and links
 
