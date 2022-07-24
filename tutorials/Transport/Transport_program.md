@@ -28,4 +28,35 @@ Now you can take a quick look at the [Scripting Graphite](scripting) tutorial
 to see how the editor works (see in particular automatic completion and
 help bubbles that can save you some time).
 
-_WIP_
+## Step 1: Laguerre diagrams
+
+### Create a square
+```lua
+scene_graph.clear()
+Omega = scene_graph.create_object('OGF::MeshGrob')
+Omega.rename('Omega')
+Omega.I.Shapes.create_square()
+Omega.I.Surface.triangulate()
+```
+
+### Sample it with random points
+```lua
+N = 100 -- Number of points
+Omega.I.Points.sample_surface(
+   {nb_points=N,Lloyd_iter=0,Newton_iter=0}
+)
+points = scene_graph.objects.points
+```
+
+### Compute Laguerre diagram
+```lua
+RVD = scene_graph.create_object('OGF::MeshGrob','RVD')
+weight   = NL.create_vector(N)
+points.I.Transport.compute_Laguerre_diagram(
+   Omega, weight, RVD, 'EULER_2D'
+)
+RVD.shader.painting='ATTRIBUTE'
+RVD.shader.attribute='facets.chart'
+RVD.shader.colormap = 'plasma;false;732;false;false;;'
+RVD.shader.autorange() 
+```
