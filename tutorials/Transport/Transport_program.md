@@ -152,8 +152,3 @@ increase or decrease the size of the associated Laguerre cells. In fact
 there is more: did you know that you can *translate* a Laguerre diagram
 by an arbitrary vector just by changing the weights ?
 
-The Laguerre cell associated with a point is defined by:
-```math
-  Lag_i = { x | (x - x_i)^2 - w_i < (x - x_j)^2 - w_j }
-```
-"Lag_i = \{ {\bf x} | \| {\bf x} - {\bf x}_i \|^2 - w_i <  \| {\bf x} - {\bf x}_j \|^2 - w_j  \forall j \neq i \}"
