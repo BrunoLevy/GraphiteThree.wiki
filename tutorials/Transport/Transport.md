@@ -62,24 +62,24 @@ algorithm that works in `n^2log(n)` [Bertsekas's
 auctions](https://web.mit.edu/dimitrib/www/Auction_Encycl.pdf). It is
 what was used in the 2000's.
 
-[[transport_discret1.gif]]
+[[transport_discret_1.gif]]
 
 Then you can reconstruct the following
 motion for your galaxies. Nice ! But the initial location of the
 galaxies on a grid is not super realistic... How can we gain more
 precision ?
 
-[[transport_discret2.gif]]
+[[transport_discret_2.gif]]
 
 We could use 4 points at the initial condition for 1 data point, then
 we will model more accurately the small patch of matter that collapsed
 to form each galaxy.
 
-[[transport_discret3.gif]]
+[[transport_discret_3.gif]]
 
 Why stopping there ? Let us use 16 points per data point for more precision !
 
-[[transport_discret4.gif]]
+[[transport_discret_4.gif]]
 
 Even more precise ! But `n^2 log(n)` starts to weight something (it
 will be even worse in 3D).  But take a close look at it, don't you see
