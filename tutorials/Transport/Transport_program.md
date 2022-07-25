@@ -32,6 +32,8 @@ help bubbles that can save you some time).
 
 ## Step 1: Laguerre diagram
 
+[[laguerre.png]]
+
 We shall now see how to create a Laguerre diagram in Graphite and
 how to visualize it.
 
@@ -104,6 +106,8 @@ The complete program is available [here](https://github.com/BrunoLevy/GraphiteTh
 
 ## Step 2: Change the weight of a cell in a Laguerre diagram
 
+[[laguerre_change_w.gif]]
+
 Let us now see what happens when we change the weight of one cell in the Laguerre diagram. For that, we
 write a function `compute()`, at the beginning of our file as follows:
 
@@ -150,6 +154,8 @@ Run the program (`<F5>`), then push the `compute` button multiple times, you wil
 nibble the entire domain (all the other cells become eventually empty, yes a Laguerre diagram can have empty cells).
 
 ## Step 3: Translating a Laguerre diagram by just changing the weight
+
+[[laguerre_translate.gif]]
 
 Now you may think about a Laguerre diagram as a Voronoi diagram plus
 tuning buttons (the weights). By changing the tuning buttons, one may
@@ -348,6 +354,8 @@ OK, let us try with a smaller `alpha`, let us say `alpha=1.0/10.0` ? No, does no
 Now, it would not be reasonable to let the user tune `alpha`, so let us move to the next step !
 
 ## Step 5: step-length control (Kitagawa-Merigot-Thibert)
+
+[[laguerre_OT_stepcntl.gif]]
 
 There is a [nice article](https://arxiv.org/abs/1603.05579) by Jun Kitagawa, Quentin Merigot and Boris Thibert, with a method
 (called "KMT" after its authors) to choose `alpha` in such a way that the convergence of the Newton method is guaranteed.
