@@ -624,7 +624,7 @@ cells into triangles. Then we use a `MeshEditor` to access several arrays:
 
 From this information, it computes the areas of the cells in the `b` vector, and the coefficients of
 the Laplacian in the `H` sparse matrix, defined by:
-- `h_ij = -length(B_ij) / 2 * distance(x_i, x_j)
+- `h_ij = -length(B_ij) / 2 * distance(x_i, x_j)`
 - `h_ii = -sum_j(h_ij)`
 where B denotes the edge common to cells `i` and `j`.
 
