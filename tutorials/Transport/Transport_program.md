@@ -520,7 +520,7 @@ end
 
 The first argument `XYZ` is the vector of all vertices coordinates.
 
-Now, still following the derivation [here](https://arxiv.org/abs/1710.02634)), we can
+Now, still following the derivation [here](https://arxiv.org/abs/1710.02634), we can
 assemble our Poisson system as follows:
 
 ```lua
@@ -622,3 +622,10 @@ cells into triangles. Then we use a `MeshEditor` to access several arrays:
 - the index of the cell each triangle belongs to `chart`
 - the coordinates of the initial points from which we computed the Laguerre diagram `seeds_XYZ`
 
+From this information, it computes the areas of the cells in the `b` vector, and the coefficients of
+the Laplacian in the `H` sparse matrix, defined by:
+- `h_ij = -length(B_ij) / 2 * distance(x_i, x_j)
+- `h_ii = -sum_j(h_ij)`
+where B denotes the edge common to cells `i` and `j`.
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_07.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_07.lua`).

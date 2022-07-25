@@ -30,12 +30,12 @@ Manuals and tutorials
 ---------------------
   - [Generalities](generalities)
   - [Pointset processing and reconstruction](Points)
-  - [Scripting Graphite](scripting)
   - [Example data](Data)  
   - [Mesh commands reference](Mesh)
 
 Advanced tutorials
 ------------------
+  - [Scripting Graphite](scripting)
   - [Optimal transport](Transport)
 
 Releases
