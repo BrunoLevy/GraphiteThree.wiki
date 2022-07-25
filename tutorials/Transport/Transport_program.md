@@ -349,10 +349,10 @@ Now, it would not be reasonable to let the user tune `alpha`, so let us move to 
 
 ## Step 5: step-length control (Kitagawa-Merigot-Thibert)
 
-There is a [nice article](https://arxiv.org/abs/1603.05579) by Jun Kitagawa, Quentin Merigot and Boris Thibert, with a method to chose `alpha` in such
-a way that the convergence of the Newton method is guaranteed.
+There is a [nice article](https://arxiv.org/abs/1603.05579) by Jun Kitagawa, Quentin Merigot and Boris Thibert, with a method
+(called "KMT" after its authors) to choose `alpha` in such a way that the convergence of the Newton method is guaranteed.
 
-The idea is to start with `alpha=1`, then halve `alpha` until a certain condition is satisfied. This condition says that:
+The idea is to start with `alpha=1`, then halve `alpha` until certain conditions are satisfied. These conditions says that:
 - all Laguerre cells should be larger than half the smallest Voronoi cell
 - all Laguerre cells should be larger than half the smallest target area (`0.5/N` in our case)
 - the norm of `g` _after the update_ should be smaller than `(1 - 0.5*alpha)*norm(g)` _before the update_,
@@ -361,7 +361,71 @@ The idea is to start with `alpha=1`, then halve `alpha` until a certain conditio
 
 _Remark_ the first condition forbids to have any empty Laguerre cell in the diagram.
 
+Now we can update our `compute()` function to take into account the three KMT conditions. For the first two ones,
+we need to compute the area of the smallest Voronoi cell. Since the first iteration computes a Voronoi diagram
+(all weights set to zero), we compute it right after:
 
+```lua
+smallest_cell_threshold = -1.0
 
+function compute()
+   ...
+   -- compute minimal legal area for Laguerre cells (KMT criterion #1 and #2)
+   -- (computed at the first run, when Laguerre diagram = Voronoi diagram)
+   if smallest_cell_threshold == -1.0 then
+      local smallest_cell_area = b[0]
+      for i=1,N-1 do
+         smallest_cell_area = math.min(smallest_cell_area, b[i])
+      end
+      smallest_cell_threshold =
+         0.5 * math.min(smallest_cell_area, 1.0/N)
+      print('smallest cell threshold = '..tostring(smallest_cell_threshold))	 
+   end
+   ...
+```
 
+Then we solve the Newton step vector `p` as before, and
+we compute several trial weight vectors `weight2` and test the three KMT conditions:
 
+```
+   local alpha = 1.0 
+   local weight2 = NL.create_vector(N)
+   local g_norm = NL.blas.nrm2(b)  -- squarred norm of gradient at current step
+
+   -- Divide steplength by 2 until both KMT criteria are satisfied
+   for k=1,10 do
+      NL.blas.copy(weight, weight2)
+      NL.blas.axpy(alpha, p, weight2) -- weight2 = weight + alpha * p
+      OT.compute_Laguerre_cells_measures(Omega, weight2, b, 'EULER_2D')
+      local smallest_cell_area = b[0]
+      for i=1,N-1 do
+         smallest_cell_area = math.min(smallest_cell_area, b[i])
+      end
+
+      -- Compute squarred gradient norm at current substep
+      local g_norm_substep = 0.0
+      for i=0,N-1 do
+         local g_i = b[i] - Omega_measure/N
+         g_norm_substep = g_norm_substep + g_i * g_i
+      end
+      g_norm_substep = math.sqrt(g_norm_substep)
+
+      if (smallest_cell_area > smallest_cell_threshold) and
+         (g_norm_substep <= (1.0 - 0.5*alpha) * g_norm) then
+         break
+      end
+      
+      alpha = alpha / 2.0
+   end
+
+   NL.blas.copy(weight2, weight)
+```
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_05.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_05.lua`).
+
+- Run the program (`<F5>`), then push the `compute` button multiple times. You will see in the console how many substeps are used.
+- Try setting `N` to 10000, and re-run the program.
+- Try dividing the coordinates more (by 100) and re-run the program. No longer converges, can you guess why ? Can you fix it ?
+  (hint: it may need more than 10 substeps to find the right value of `alpha`).
+
+The MKT algorithm is very robust and still works for configurations with all the points nearly at the same position !
