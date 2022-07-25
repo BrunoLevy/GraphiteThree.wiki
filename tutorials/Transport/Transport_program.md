@@ -146,6 +146,9 @@ that you can see the impact of modifying the weight of a single point.
 
 The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_02.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_02.lua`).
 
+Run the program (`<F5>`), then push the `compute` button multiple times, you will see one of the cells growing bigger and bigger. It will eventually
+nibble the entire domain (all the other cells become eventually empty, yes a Laguerre diagram can have empty cells).
+
 ### Translating a Laguerre diagram by just changing the weight
 
 Now you may think about a Laguerre diagram as a Voronoi diagram plus
@@ -223,5 +226,106 @@ as follows:
 
 The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_03.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_03.lua`).
 
+Run the program (`<F5>`), then push the `compute` button multiple times, you will see the whole diagram moving towards the upper-right corner.
 
+What we have learnt so far:
+  - how to compute a Laguerre diagram in Graphite
+  - by changing the weights of a Laguerre diagram, one can change the area of the cells
+  - by changing the weights of a Laguerre diagram, one can translate it at a arbitrary position
+
+### Semi-discrete optimal transport without step-length control
+
+Semi-discrete Optimal Transport gives a way of computing the weights in such a way that all the cells
+have prescribed areas. As before, we will start from a random distribution of points, and from their
+Voronoi diagram (all weights set to zero). Then we will iteratively update the weights until all
+the Laguerre cells have the prescribed areas (it will be the same, `nu_i=1/N', for all cell `i` in the present
+example). For now, we want to do one updating step each time the `Compute` button is pressed.
+
+We just need to change the `compute()` function of our previous program, to make it compute one Newton
+step. We know (detailed derivation [here](https://arxiv.org/abs/1710.02634)) that this means solving
+a discrete Poisson system. Warpdrive has a function to assemble the Poisson system for you (we will see
+lated how to do that on our own), as follows:
+
+```lua
+  function compute()
+     local L = NL.create_matrix(N,N) -- P1 Laplacian of Laguerre cells
+     local b = NL.create_vector(N)   -- right-hand side
+     OT.compute_Laguerre_cells_P1_Laplacian(
+        Omega, weight, L, b, 'EULER_2D'
+     )
+     ...
+  end   
+```
+
+This creates a sparse matrix `L` with the discrete Laplacian corresponding to the current
+Laguerre diagram, and initializes the vector `b` with the areas of the Laguerre cells.
+See also the [scripting tutorial](https://github.com/BrunoLevy/GraphiteThree/wiki/scripting#solving-linear-systems-in-lua)
+about linear algebra in Lua.
+
+Then we need to initialize the right-hand side `b` of our Poisson system. Each component of `b`
+is supposed to be equal to the target area (`nu_i=1/N` in our case) minus the current area of the
+Laguerre cell. Hence we update `b` as follows (still in the same `compute()` function):
+
+```lua
+   ...
+   for i=0,N-1 do
+     local nu_i = 1.0/N  -- desired area for Laguerre cell i
+     b[i] = nu_i - b[i]  -- rhs = desired area - actual area
+   end
+   ...
+```
+
+Then we solve the linear system:
+
+```lua
+   ...
+   local p = NL.create_vector(N)   -- Newton step vector
+   L.solve_symmetric(b,p)          -- solve for p in Lp=b
+   ...
+```
+
+This gives us a Newton step vector `p`. We still do not know
+how much along `p` we should descend, for now we descend by
+a fixed parameter `alpha=1/8` (more on this later):
+
+```lua
+   ...
+   local alpha = 1.0/8.0           -- Steplength (constant for now)
+   NL.blas.axpy(alpha, p, weight)  -- weight = weight + alpha * p
+   ...
+```
+
+Putting everything together, our new `compute()` function looks like that:
+
+```lua
+function compute()
+   -- compute L(Laplacian) and b(init. with Laguerre cells areas)
+   local L = NL.create_matrix(N,N) -- P1 Laplacian of Laguerre cells
+   local b = NL.create_vector(N)   -- right-hand side
+   OT.compute_Laguerre_cells_P1_Laplacian(
+      Omega, weight, L, b, 'EULER_2D'
+   )
+   
+   for i=0,N-1 do
+     local nu_i = 1.0/N  -- desired area for Laguerre cell i
+     b[i] = nu_i - b[i]  -- rhs = desired area - actual area
+   end
+
+   local p = NL.create_vector(N)   -- Newton step vector
+   L.solve_symmetric(b,p)          -- solve for p in Lp=b
+   local alpha = 1.0/8.0           -- Steplength (constant for now)
+   NL.blas.axpy(alpha, p, weight)  -- weight = weight + alpha * p
+
+   OT.compute_Laguerre_diagram(Omega, weight, RVD, 'EULER_2D')   
+   RVD.shader.autorange()
+   RVD.update()
+end
+```
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_04.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_04.lua`).
+
+- Run the program (`<F5>`), then push the `compute` button multiple times, you will see that it converges to a Laguerre
+  diagram with the same area for all the cells.
+- Set `shrink_points` to `true`, run the program then push the `compute` button multiple times. This will show a more extreme change of cells area. As you
+  can see, in a Laguerre diagram, a point does not necessarily belong to its cell (unlike Voronoi diagrams).
 
