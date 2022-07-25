@@ -102,7 +102,7 @@ RVD.shader.autorange()
 
 The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_01.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_01.lua`).
 
-### Change the weight of a cell in a Laguerre diagram
+## Step 2: Change the weight of a cell in a Laguerre diagram
 
 Let us now see what happens when we change the weight of one cell in the Laguerre diagram. For that, we
 write a function `compute()`, at the beginning of our file as follows:
@@ -149,7 +149,7 @@ The complete program is available [here](https://github.com/BrunoLevy/GraphiteTh
 Run the program (`<F5>`), then push the `compute` button multiple times, you will see one of the cells growing bigger and bigger. It will eventually
 nibble the entire domain (all the other cells become eventually empty, yes a Laguerre diagram can have empty cells).
 
-### Translating a Laguerre diagram by just changing the weight
+## Step 3: Translating a Laguerre diagram by just changing the weight
 
 Now you may think about a Laguerre diagram as a Voronoi diagram plus
 tuning buttons (the weights). By changing the tuning buttons, one may
@@ -233,7 +233,7 @@ What we have learnt so far:
   - by changing the weights of a Laguerre diagram, one can change the area of the cells
   - by changing the weights of a Laguerre diagram, one can translate it at a arbitrary position
 
-### Semi-discrete optimal transport without step-length control
+## Step 4: Semi-discrete optimal transport without step-length control
 
 Semi-discrete Optimal Transport gives a way of computing the weights in such a way that all the cells
 have prescribed areas. As before, we will start from a random distribution of points, and from their
