@@ -329,3 +329,39 @@ The complete program is available [here](https://github.com/BrunoLevy/GraphiteTh
 - Set `shrink_points` to `true`, run the program then push the `compute` button multiple times. This will show a more extreme change of cells area. As you
   can see, in a Laguerre diagram, a point does not necessarily belong to its cell (unlike Voronoi diagrams).
 
+Now try this: set `shrink_points` to true, and divide point coordinates by 10 (instead of 2):
+```lua
+...
+   if shrink_points then
+      for i=0,N-1 do
+         coords[3*i]   = 0.25 + coords[3*i]/10.0
+         coords[3*i+1] = 0.25 + coords[3*i+1]/10.0
+      end
+   end
+...   
+```
+
+Now run the program, and push the `Compute` button a couple of time. As you can see, it no longer converges. Can you find a quick-and-dirty fix for this
+example ?
+
+OK, let us try with a smaller `alpha`, let us say `alpha=1.0/10.0` ? No, does not converge, and what about `alpha=1.0/100.0` ? Yes, it does the right thing.
+Now, it would not be reasonable to let the user tune `alpha`, so let us move to the next step !
+
+## Step 5: step-length control (Kitagawa-Merigot-Thibert)
+
+There is a [nice article](https://arxiv.org/abs/1603.05579) by Jun Kitagawa, Quentin Merigot and Boris Thibert, with a method to chose `alpha` in such
+a way that the convergence of the Newton method is guaranteed.
+
+The idea is to start with `alpha=1`, then halve `alpha` until a certain condition is satisfied. This condition says that:
+- all Laguerre cells should be larger than half the smallest Voronoi cell
+- all Laguerre cells should be larger than half the smallest target area (`0.5/N` in our case)
+- the norm of `g` _after the update_ should be smaller than `(1 - 0.5*alpha)*norm(g)` _before the update_,
+  where `g` is the vector of the differences between the target areas and the actual areas of the Laguerre cells
+  (`g_i = nu_i - Area(Lag(i)) = 1/N - Area(Lag(i))`)
+
+_Remark_ the first condition forbids to have any empty Laguerre cell in the diagram.
+
+
+
+
+
