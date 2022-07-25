@@ -387,7 +387,7 @@ function compute()
 Then we solve the Newton step vector `p` as before, and
 we compute several trial weight vectors `weight2` and test the three KMT conditions:
 
-```
+```lua
    local alpha = 1.0 
    local weight2 = NL.create_vector(N)
    local g_norm = NL.blas.nrm2(b)  -- squarred norm of gradient at current step
@@ -429,3 +429,196 @@ The complete program is available [here](https://github.com/BrunoLevy/GraphiteTh
   (hint: it may need more than 10 substeps to find the right value of `alpha`).
 
 The MKT algorithm is very robust and still works for configurations with all the points nearly at the same position !
+
+## Step 6: Optimal Transport on a domain with non-uniform density
+
+Up to know, we have supposed a uniform density in the domain. Let us
+see how to compute optimal transport with a domain that has a
+spatially varying density. It means that instead of the area of the
+cells, what we constrain is the integrated density over each cell.
+
+We first create the domain. Before calling `triangulate`, with split the
+domain into a 32x32 grid:
+```lua
+   Omega = scene_graph.create_object('OGF::MeshGrob','Omega')
+   Omega.I.Shapes.create_square()
+   Omega.I.Surface.split_quads(5)
+   Omega.I.Surface.triangulate()
+```
+
+Then we create the attribute, initialize it using a formula and display it:
+```lua
+   E = Omega.I.Editor
+   coords = E.find_attribute('vertices.point')
+   density = E.create_attribute('vertices.weight')
+   for i=0,#density-1 do
+      local x = coords[3*i]
+      local y = coords[3*i+1]
+      local s = 0.5 * (1.0 + math.sin(x*10) * math.sin(y*10))
+      density[i] = 0.001 + s*s
+   end
+   Omega.shader.painting='ATTRIBUTE'
+   Omega.shader.attribute='vertices.weight'
+   Omega.shader.colormap = 'plasma;false;1;false;false;;'
+   Omega.shader.autorange() 
+```
+
+The presence of the density attribute (attached to the vertices of the domain, and
+called `weight` - not to be confused with the weights of the Laguerre diagram - is
+detected by all the functions of the `OptimalTransport` interface. 
+The only thing that needs to be changed is that now the total area of the domain (`1`) needs
+to be replaced with the integrated density attribute over the domain:
+
+```lua
+   Omega_measure = OT.Omega_measure(Omega, 'EULER_2D')
+   ...
+   nu_i = Omega_measure / N
+```
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_06.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_06.lua`).
+
+- Run the program (`<F5>`), then push the `Compute` button. You will see the diagram evolve to match the density attribute.
+- Run the program again (`<F5>`), then hide `Omega` in the object list, then push the `Compute` button again to better see the Laguerre cells.
+- Set `shrink_points` to `true`, run the program again, push the `Compute` button again.
+
+The last run is a quite challenging configuration. KMT step-length
+control does a good job, and finally converges to the correct
+solution.
+
+## Step 7: assemble the Poisson system
+
+Up to now, we have been using the `OT.compute_Laguerre_cells_P1_Laplacian()` function to assemble the sparse matrix of the linear system and
+compute the area of the Laguerre cells. Let us see how it works under the hood, and implement our own version in LUA !
+
+We first need a couple of helper functions, that compute the distance between two vertices in a mesh, and the area of a triangle in a mesh:
+
+```lua
+function distance(XYZ, v1, v2)
+  local x1 = XYZ[3*v1]
+  local y1 = XYZ[3*v1+1]
+  local x2 = XYZ[3*v2]
+  local y2 = XYZ[3*v2+1]
+  return math.sqrt(
+    (x2-x1)*(x2-x1) + (y2-y1)*(y2-y1)
+  )
+end
+
+function triangle_area(XYZ, v1, v2, v3)
+  local x1 = XYZ[3*v1]
+  local y1 = XYZ[3*v1+1]
+  local x2 = XYZ[3*v2]
+  local y2 = XYZ[3*v2+1]
+  local x3 = XYZ[3*v3]
+  local y3 = XYZ[3*v3+1]
+  return math.abs(
+    0.5 *(
+      (x2-x1)*(y3-y1) - (y2-y1)*(x3-x1)
+    )
+  )
+end
+```
+
+The first argument `XYZ` is the vector of all vertices coordinates.
+
+Now, still following the derivation [here](https://arxiv.org/abs/1710.02634)), we can
+assemble our Poisson system as follows:
+
+```lua
+-- Computes the linear system to be solved at each Newton step
+-- This is a LUA implementation equivalent to the builtin (C++)
+--   OT.compute_Laguerre_cells_P1_Laplacian(
+--      Omega, weight, H, b, 'EULER_2D'
+--   )
+-- H the matrix of the linear system
+-- b the right-hand side of the linear system
+function compute_linear_system(H,b)
+
+   -- Get the Laguerre diagram (RVD) as a triangulation
+   OT.compute_Laguerre_diagram(Omega, weight, RVD, 'EULER_2D')  
+   RVD.I.Surface.triangulate()
+   RVD.I.Surface.merge_vertices() 
+
+   -- vertex v's coordinates are XYZ[3*v], XYZ[3*v+1], XYZ[3*v+2]
+   XYZ   = RVD.I.Editor.find_attribute('vertices.point')
+
+   -- Triangle t's vertices indices are T[3*t], T[3*t+1], T[3*t+2]
+   T     = RVD.I.Editor.get_triangles()
+
+   -- The indices of the triangles adjacent to triangle t are
+   --    Tadj[3*t], Tadj[3*t+1], Tadj[3*t+2]
+   --  WARNING: they do not follow the usual convention for triangulations
+   --  (this is because GEOGRAM also supports arbitrary polygons)
+   --
+   -- It is like that:
+   --
+   --        2
+   --       / \
+   -- adj2 /   \ adj1
+   --     /     \
+   --    /       \
+   --   0 ------- 1
+   --      adj0
+   --
+   -- (Yes, I know, this is stupid and you hate me !!)
+   
+   Tadj  = RVD.I.Editor.get_triangle_adjacents()
+
+   -- chart[t] indicates the index of the seed that corresponds to the 
+   --  Laguerre cell that t belongs to
+   chart = RVD.I.Editor.find_attribute('facets.chart')
+
+   -- The coordinates of the seeds
+   seeds_XYZ = points.I.Editor.find_attribute('vertices.point')
+
+   -- The number of triangles in the triangulation of the Laguerre diagram
+   local nt = #T/3
+
+   -- For each triangle of the triangulation of the Laguerre diagram
+   for t=0,nt-1 do
+
+     -- Triangle t is in the Laguerre cell of i
+     local i  = chart[t]
+
+     -- Accumulate right-hand side (Laguerre cell areas)
+     b[i] = b[i] + triangle_area(XYZ,T[3*t], T[3*t+1], T[3*t+2])
+
+     --   For each triangle edge, determine whether the triangle edge
+     -- is on a Laguerre cell boundary and accumulate its contribution
+     -- to the Hessian
+     
+     for e=0,2 do
+         -- index of adjacent triangle accross edge e
+         local tneigh = Tadj[3*t+e]
+	 
+	 -- test if we are not on Omega boundary
+	 if tneigh < nt then
+	 
+	    -- Triangle tneigh is in the Laguerre cell of j
+	    local j = chart[tneigh]
+	    
+	    -- We are on a Laguerre cell boundary only if t and tneigh
+	    -- belong to two different Laguerre cells
+	    if not (j == i) then
+
+	       -- The two vertices of the edge e in triangle t
+	       local v1 = T[3*t+e]
+	       local v2 = T[3*t+((e+1)%3)]
+	       
+	       local hij = distance(XYZ,v1,v2) / (2.0 * distance(seeds_XYZ, i,j))
+	       H.add_coefficient(i,j,-hij)    
+	       H.add_coefficient(i,i,hij)
+	    end
+	 end
+     end
+   end
+end
+```
+
+The function `OT.compute_Laguerre_diagram()` creates the Laguerre diagram, and decomposes all the
+cells into triangles. Then we use a `MeshEditor` to access several arrays:
+- the vertices coordinates `XYZ`
+- the triangles array `T`
+- the triangles adjacency array `T_adj`
+- the index of the cell each triangle belongs to `chart`
+- the coordinates of the initial points from which we computed the Laguerre diagram `seeds_XYZ`
+
