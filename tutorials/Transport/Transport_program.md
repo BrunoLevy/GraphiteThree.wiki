@@ -241,6 +241,8 @@ What we have learnt so far:
 
 ## Step 4: Semi-discrete optimal transport without step-length control
 
+[[laguerre_OT.gif]]
+
 Semi-discrete Optimal Transport gives a way of computing the weights in such a way that all the cells
 have prescribed areas. As before, we will start from a random distribution of points, and from their
 Voronoi diagram (all weights set to zero). Then we will iteratively update the weights until all
@@ -440,6 +442,8 @@ The MKT algorithm is very robust and still works for configurations with all the
 
 ## Step 6: Optimal Transport on a domain with non-uniform density
 
+[[laguerre_OT_density.gif]]
+
 Up to know, we have supposed a uniform density in the domain. Let us
 see how to compute optimal transport with a domain that has a
 spatially varying density. It means that instead of the area of the
@@ -485,11 +489,13 @@ to be replaced with the integrated density attribute over the domain:
 
 The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_06.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_06.lua`).
 
+[[laguerre_OT_density_2.gif]]
+
 - Run the program (`<F5>`), then push the `Compute` button. You will see the diagram evolve to match the density attribute.
 - Run the program again (`<F5>`), then hide `Omega` in the object list, then push the `Compute` button again to better see the Laguerre cells.
 - Set `shrink_points` to `true`, run the program again, push the `Compute` button again.
 
-The last run is a quite challenging configuration. KMT step-length
+The last run (shown in the video above) is a quite challenging configuration. KMT step-length
 control does a good job, and finally converges to the correct
 solution.
 
