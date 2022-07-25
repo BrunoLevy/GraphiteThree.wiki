@@ -186,6 +186,42 @@ corresponds to the same straight line as the edge between the Voroonoi cells of 
 It can be easily checked that setting `wi = -2(T.xi)` and `wj = -2(T.xj)` works (where `.` denotes
 the dot product).
 
+OK, let us now program it !
+
+First thing we need to do is to group a little bit our points in the lower-left corner of the square,
+so that we will still see them when we will translate them. Right after we create the point set, we
+declare a mesh editor (`E = points.I.Editor`), find the attribute that stores the point coordinates
+(`coords = E.find_attribute('vertices.point')`) and modify the coordinates:
+
+```lua
+  E = points.I.Editor
+  coords = E.find_attribute('vertices.point')
+  for i=0,N-1 do
+     coords[3*i]   = coords[3*i]/2.0
+     coords[3*i+1] = coords[3*i+1]/2.0
+  end
+```
+
+Then, we will keep the same graphic interface (the big `Compute` button), and change the `compute()` function
+as follows:
+
+```lua
+  Tx = 0.0
+  Ty = 0.0
+  function compute()
+     Tx = Tx + 0.05
+     Ty = Ty + 0.05
+     for i=0,N-1 do
+        weight[i] = - 2.0 * Tx * coords[3*i]
+                    - 2.0 * Ty * coords[3*i+1]   
+     end
+     OT.compute_Laguerre_diagram(Omega, weight, RVD, 'EULER_2D')   
+     RVD.shader.autorange()
+     RVD.update()
+   end
+```
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_03.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_03.lua`).
 
 
 
