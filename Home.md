@@ -33,6 +33,9 @@ Manuals and tutorials
   - [Scripting Graphite](scripting)
   - [Example data](Data)  
   - [Mesh commands reference](Mesh)
+
+Advanced tutorials
+------------------
   - [Optimal transport](Transport)
 
 Releases

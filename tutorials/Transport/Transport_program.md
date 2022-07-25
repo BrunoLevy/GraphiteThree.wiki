@@ -18,11 +18,13 @@ will (nearly) find yourself at home. More information about LUA
 
 _Why LUA rather than Python ?_
 
- - LUA is smaller/faster/more elegantly designed (in my own opinion). 
- It is directly included in Graphite (nothing to install).
+ - LUA is smaller/faster/more elegantly designed (in my own subjective opinion).
+   A more objective measure: it has a super small footprint (in terms of source
+   size, package size). It is directly included in Graphite (nothing to install).
+   
  - If you really prefer Python (that is much more popular than LUA and that
- has many existing packages), there will be a Python version of
- this tutorial soon (Graphite also supports Python through the "gompy" plugin).
+   has many existing packages), there will be a Python version of
+   this tutorial soon (Graphite also supports Python through the "gompy" plugin).
 
 Now you can take a quick look at the [Scripting Graphite](scripting) tutorial
 to see how the editor works (see in particular automatic completion and
@@ -151,4 +153,39 @@ tuning buttons (the weights). By changing the tuning buttons, one may
 increase or decrease the size of the associated Laguerre cells. In fact
 there is more: did you know that you can *translate* a Laguerre diagram
 by an arbitrary vector just by changing the weights ?
+
+Let us take a close look at the common boundary between two cells `i` and `j`,
+associated with points `xi` and `xj`.
+A point `x` that is on this common boundary satisfies the following equation:
+
+```math
+   d2(x,xi) - wi = d2(x,xj) - wj
+```
+where `wi` and `wj` are the weights associated with points `xi` and `xj` and
+where `d2(.,.)` denotes the squared distance between two points.
+
+_Side note:_ One can notice that this equation only involves linear terms in the coordinates of `x` (the
+squared lengh of `x` appears on both sides of the equation and cancel out), hence this
+common boundary is a straight line.
+
+Suppose that `wi = wj = 0`, then what you have is the Voronoi diagram of `xi` and `xj`.
+Imagine now that you want to translate the whole diagram by an arbitrary 2D vector `T`. Is
+is possible to do so just by changing `wi` and `wj` ?
+
+_Try to derive it on your own before reading further_
+
+In other words, how can we set `wi` and `wj` in such a way that the set of
+points `x` that satisfy:
+
+```math
+  d2(x,xi+T) - wi = d2(x,xj+T) - wj
+```
+
+corresponds to the same straight line as the edge between the Voroonoi cells of `xi` and `xj` ?
+
+It can be easily checked that setting `wi = -2(T.xi)` and `wj = -2(T.xj)` works (where `.` denotes
+the dot product).
+
+
+
 
