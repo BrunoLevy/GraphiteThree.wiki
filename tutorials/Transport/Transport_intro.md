@@ -143,3 +143,5 @@ reconstructed gravitational potential (that corresponds to the
 Legendre transform of the "tuning buttons" attached to the
 points). The displacement corresponds to the gradient of this
 potential.
+
+[Next: How to program your own optimal transport](Transport_program)

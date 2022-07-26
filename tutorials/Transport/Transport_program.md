@@ -643,3 +643,5 @@ the Laplacian in the `H` sparse matrix, defined by:
 where B denotes the edge common to cells `i` and `j`.
 
 The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Transport_2d_07.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Transport_2d_07.lua`).
+
+[Next: fluid simulation with Optimal Transport](Transport_fluid)
