@@ -355,14 +355,162 @@ Then we simply add the following code at the beginning of the
    NL.blas.copy(V_new,V)
 ```
 
-The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Euler_02.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Euler_02.lua`).
+The complete program is available
+[here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Euler_02.lua). You
+can also load it from the `Examples...` menu of the text editor
+(`Examples.../WarpDrive/advanced/Euler_02.lua`).
 
-It is by default initialized with two particles and specific speeds so that we are sure collisions will occur (for testing). Try other values of `N`.
+It is by default initialized with two particles and specific speeds so
+that we are sure collisions will occur (for testing). Try other values
+of `N`.
 
-For `N` equal to 500 or larger, simulation starts to slow down a lot ! It is because we test all couples of particiles for collisions (`O(N^2)`). Can
-we do better ? 
+For `N` equal to 500 or larger, simulation starts to slow down a lot !
+It is because we test all couples of particiles for collisions
+(`O(N^2)`). Can we do better ?
 
 ## Step 3: many particles (faster collisions)
+
+[[Euler_collision_grid.png]]
+
+To avoid testing all `N^2` particle pairs for collision, it is
+possible to decompose the domain into grid cells, and restrict the
+search for collision to each grid cell (plus adjacent cells if you do
+not want to miss collisions that occur exactly on cell edges).
+
+In each grid cell, we need to store the list of points contained by
+the cell. We store the points of a grid cell in a "linked list", stored
+in arrays: the cell knows the index of the first point contained by the
+cell, and a vertex attribute `next` indicates the next point. The end
+of the list is indicated by `-1`:
+
+```lua
+search_grid = {}
+search_grid.nU = math.floor(math.sqrt(N))*5
+search_grid.nV = search_grid.nU
+search_grid.first = gom.create('OGF::NL::Vector')
+search_grid.first.resize({
+   new_size=search_grid.nU * search_grid.nV,
+   new_dim=1,
+   element_meta_type=gom.resolve_meta_type('int')}
+)
+next = E.find_or_create_attribute({
+    attribute_name='vertices.next',dimension=1,
+    type=gom.resolve_meta_type('int')
+})
+```
+
+Then we declare a couple of utility function. This one converts
+two grid indices `U,V` into a linear index (for `search_grid.first[]`):
+```lua
+function search_grid.linear_index(U,V)
+   return V*search_grid.nU + U
+end
+```
+
+Then one can get the index of the first point in grid cell `(U,V)`:
+```lua
+function search_grid.first_by_UV(U,V)
+   if U < 0 or V < 0 or
+      U >= search_grid.nU or
+      V >= search_grid.nV
+   then
+      return -1
+   end
+   local i = search_grid.linear_index(U,V)
+   return search_grid.first[i]
+end
+```
+
+This function gets the `U` and `V` indices of the grid cell that
+contains a point `(x,y)`:
+```lua
+function search_grid.uv(x,y)
+   local U = math.min(math.floor(x*search_grid.nU),search_grid.nU-1)
+   local V = math.min(math.floor(x*search_grid.nV),search_grid.nV-1)
+   return U,V   
+end 
+```
+
+And this one gets the `U` and `V` indices of the grid ell that
+contains the point of index `v`:
+function search_grid.v_to_UV(v)
+  local x = point[3*v]
+  local y = point[3*v+1]
+  local U,V = search_grid.uv(x,y)
+  return U,V
+end
+
+
+This function inserts the point of index `v` into grid cell `(U,V)`:
+```lua
+function search_grid.insert(U,V,v)
+   local i = search_grid.linear_index(U,V)
+   next[v] = search_grid.first[i]
+   search_grid.first[i] = v
+end
+```
+
+Then one can insert all the points as follows:
+```lua
+function search_grid.init()
+   for i=0,search_grid.nU*search_grid.nV-1 do
+      search_grid.first[i] = -1
+   end
+   for v=0,N-1 do
+      local x = point[3*v]
+      local y = point[3*v+1]
+      local U,V = search_grid.uv(x,y)
+      search_grid.insert(U,V,v)
+   end
+end
+```
+
+Now it is easy to test all the intersections, by updating
+the function `Euler_step()` as follows:
+
+```lua
+   ...
+   search_grid.init()
+   NL.blas.copy(V, V_new)
+   if(Euler_dialog.collisions) then
+      local nb_tests = 0.0
+      for v1=0,E.nb_vertices-1 do
+          local U1,V1 = search_grid.v_to_UV(v1)
+          for U=U1-1,U1+1 do
+            for V=V1-1,V1+1 do
+               local v2 = search_grid.first_by_UV(U,V)
+               while v2 ~= -1 do
+	              nb_tests = nb_tests+1
+                  bounce(v1,v2)
+                  v2 = next[v2]
+               end
+            end
+          end
+       end
+    end
+    NL.blas.copy(V_new,V)
+    ...
+```
+
+The complete program is available
+[here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Euler_03.lua). You
+can also load it from the `Examples...` menu of the text editor
+(`Examples.../WarpDrive/advanced/Euler_03.lua`).
+
+[[Euler_3.png]]
+
+The new program is significantly faster than the previous one, and
+still runs at interactive speed with 1000 particles. What we can observe
+now corresponds to a gas. There are two different things we need to do to
+simulate a liquid:
+- liquids are incompressible, and we need to add new constraints for that
+- here we simulated each particle (or molecule) individually. If we want a
+  realistic simulation, we need to simulate many many molecules, it is going
+  to cost too much. So we need to "make a step backward" to have a more general
+  view of the fluid, and simulate larger scale quantities.
+
+This is where optimal transport enters the scene.
+
 
 ## Step 4: the Gallouet-Merigot "a la Brenier" numerical scheme
 
