@@ -497,7 +497,7 @@ The complete program is available
 can also load it from the `Examples...` menu of the text editor
 (`Examples.../WarpDrive/advanced/Euler_03.lua`).
 
-[[Euler_3.png]]
+[[Euler_3.gif]]
 
 The new program is significantly faster than the previous one, and
 still runs at interactive speed with 1000 particles. What we can observe
