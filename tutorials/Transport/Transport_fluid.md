@@ -32,9 +32,236 @@ Now you can take a quick look at the [Scripting Graphite](scripting) tutorial
 to see how the editor works (see in particular automatic completion and
 help bubbles that can save you some time).
 
-_WIP_
+## Step 1: a couple of particles
 
-## Step 1: basic semi-implicit Laguerre simulator
+We will start by a super-simple simulatoin with a couple of particles,
+then add complexity, one element at a time.
+
+### First law of Newton
+
+[[Euler_0.gif]]
+
+We first create a couple of objects and attributes, as follows:
+
+```lua
+N=10
+scene_graph.clear()
+Omega = scene_graph.create_object('OGF::MeshGrob','Omega')
+Omega.I.Shapes.create_square()
+
+points = scene_graph.create_object('OGF::MeshGrob','points')
+scene_graph.current_object = 'points'
+
+E = points.I.Editor
+point    = E.find_attribute('vertices.point')
+mass     = E.find_or_create_attribute('vertices.mass')
+V        = E.find_or_create_attribute(
+   {attribute_name='vertices.speed',dimension=2}
+)
+vertex_id = E.find_or_create_attribute('vertices.id')
+points.shader.vertices_style='true; 0 1 0 1; 5'
+```
+
+- the domain `Omega` of the simulation
+- the pointset `points` with the position (`point`), `mass`,
+  speed vector `V` and id `vertex_id` used for visualization
+  (display attribute so that each point as a different color).
+
+Then we initialize the points, at random positions and with
+random initial speeds:
+
+```lua
+for v=0,N-1 do
+   local x = 0.1 + 0.8*math.random()
+   local y = 0.1 + 0.8*math.random()
+   E.create_vertex(x,y)
+   mass[v] = 1
+   V[2*v]   = 3.0 * (math.random()-0.5)
+   V[2*v+1] = 3.0 * (math.random()-0.5)
+   vertex_id[v] = v
+end
+
+```
+
+OK, so we can see our points, but it would be good to visualize the
+speed vectors as well. To do that, we create another mesh, and use
+its edges to visualize the speed vectors, as follows:
+
+```lua
+speeds_display=nil
+function show_speeds()
+   if speeds_display == nil then
+      speeds_display = scene_graph.create_object('OGF::MeshGrob','speeds')
+      E_speeds_display = speeds_display.I.Editor
+      speeds_display_points = E_speeds_display.find_attribute('vertices.point')
+   end
+   speeds_display.clear()
+   E_speeds_display.create_vertices(2*N)
+   local off = 3*N
+   local scale = 0.075
+   for v=0,N-1 do
+      local x = point[3*v]
+      local y = point[3*v+1]
+      local Vx = V[2*v]
+      local Vy = V[2*v+1]
+      speeds_display_points[3*v]   = x
+      speeds_display_points[3*v+1] = y
+      speeds_display_points[3*v  +off] = x + scale * Vx
+      speeds_display_points[3*v+1+off] = y + scale * Vy
+      E_speeds_display.create_edge(v, v+N)
+   end
+   speeds_display.visible=true
+   speeds_display.update()
+end
+
+show_speeds()
+```
+
+_Note_ remember that in Graphite, all meshes are in 3D, so even if we do a 2D simulation, point coordinates
+of vertex `i` are `x = point[3*v]`,`y=point[3*v+1]` (instead of `2*v`, `2*v+1` as one may have thought)!
+
+OK, so now let us move our points ! For now we have no force, so all the points will move along a straight
+line (first law of Newton). We create a new function to do one step of simulation:
+
+```lua
+function Euler_step()
+   local tau = 0.005 
+   for v = 0,E.nb_vertices-1 do
+      point[3*v]   = point[3*v]   + tau*V[2*v]
+      point[3*v+1] = point[3*v+1] + tau*V[2*v+1]
+   end
+   points.update()
+   show_speeds()
+end
+```
+
+The function simply makes each point move along its speed vector. The parameter `tau` is the timestep, in seconds.
+
+Now we can create a new button to start our simulation:
+
+```lua
+Euler_dialog = {} 
+Euler_dialog.visible = true
+Euler_dialog.name = 'SimpleEuler' 
+Euler_dialog.x = 100
+Euler_dialog.y = 400
+Euler_dialog.w = 150
+Euler_dialog.h = 200
+Euler_dialog.width = 400
+
+function Euler_dialog.draw_window()
+   if imgui.Button('TimeStep',-1,-1) then
+      Euler_step()
+   end
+end
+
+graphite_main_window.add_module(Euler_dialog)
+```
+
+Run the program (`<F5>`), each time you push the `TimeStep` button,
+each point moves along its speed vector, not super interesting for now.
+OK, to make things more interesting, let us add gravity.
+
+### Second law of Newton
+
+[[Euler_1.gif]]
+
+Newton's second law states that `F = ma`, where `F` is the force applied to
+a particle, `m` its mass and `a` the acceleration. Put differently, it says
+that `a = (1/m)*F`, which means that when we move from `t` to `t + tau`,
+the speed `V` should be updated as `V = V + tau*a`, or `V = V + (tau/m) * F`.
+
+Now which force do we have ? For now we have gravity, oriented towards the
+negative Y axis, or `F = [0, -m*G]` where `G = 9.81`. Hence we update our
+`Euler_step()` function as follows:
+
+```lua
+function Euler_step()
+   local tau = 0.005 -- Timestep
+   local G=9.81      -- Gravity in m/s^2 
+
+   for v = 0,E.nb_vertices-1 do
+      local Fx = 0.0
+      local Fy = - mass[v] * G
+      
+      -- V += tau * a ; F = ma ==> V += tau * F / m
+      V[2*v]   = V[2*v]   + tau * Fx / mass[v]
+      V[2*v+1] = V[2*v+1] + tau * Fy / mass[v]
+ 
+      -- position += tau * V
+      point[3*v]   = point[3*v]   + tau*V[2*v]
+      point[3*v+1] = point[3*v+1] + tau*V[2*v+1]
+   end
+   show_speeds()
+end
+```
+
+_Note_ here we used the simplest method (called "semi-explicit Euler")
+to approximate `F=ma` with discrete timesteps (what is called "time integration").
+More sophisticated methods exist (leapfrog, Verlet), with the advantage of better
+conserving quantities supposed to be conserved (energy, momentum).
+
+OK so now when you push the button `TimeStep` multiple times, you
+see your points moving along nice parabolas, as expected, but soon the
+points move outside the domain. Could we make them bounce on the domain
+boundaries ? Yes, it is simple, if the `x` (resp. `y`) coordinate of the point is
+outside `[0,1]`, change the sign of `Vx` (resp. `Vy`). In addition, whenever a
+collision with the domain boundary occurs, you can multiply the speed vector by
+a damping coefficient:
+
+```lua
+function bounce_on_borders(v)
+   local damp = 0.9
+   
+   if point[3*v] > 1.0 then
+      point[3*v] = 1.0
+      V[2*v]   = -damp * V[2*v]
+      V[2*v+1] =  damp * V[2*v+1]
+   end
+      
+   if point[3*v] < 0.0 then
+      point[3*v] = 0.0
+      V[2*v]   = -damp * V[2*v]
+      V[2*v+1] =  damp * V[2*v+1]
+   end
+
+   if point[3*v+1] > 1.0 then
+      point[3*v+1] = 1.0
+      V[2*v]   =  damp * V[2*v]
+      V[2*v+1] = -damp * V[2*v+1]
+   end
+      
+   if point[3*v+1] < 0.0 then
+      point[3*v+1] = 0.0
+      V[2*v]   =  damp * V[2*v]	  
+      V[2*v+1] = -damp * V[2*v+1]
+   end
+end
+```
+
+Then you call `bounce_on_borders()` for each particle at the
+beginning of `Euler_step()`:
+
+```lua
+function Euler_step()
+   local tau = 0.005 -- Timestep
+   local G=9.81      -- Gravity in m/s^2 
+
+   for v = 0,E.nb_vertices-1 do
+      bounce_on_borders(v)
+   end
+
+   ... update forces, speeds and positions
+end
+```
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Euler_01.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Euler_01.lua`).
+
+_Note_ pushing the `TimeStep` button multiple times is certainly
+painful. The example program above lets you specify in the graphic
+interface how many timesteps should be computed each time the button
+is pushed.
+
 
 ## Step 2: collisions
 
