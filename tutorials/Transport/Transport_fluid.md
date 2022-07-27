@@ -262,10 +262,107 @@ painful. The example program above lets you specify in the graphic
 interface how many timesteps should be computed each time the button
 is pushed.
 
-
 ## Step 2: collisions
 
-## Step 3: many particles
+[[Euler_2.gif]]
+
+Let us now handle the collisions between the particles. To do that, we will modify the speeds `V` and store them in
+a new array `V_new` that we need to create (right after creating `V`):
+```lua
+  V        = E.find_or_create_attribute(
+     {attribute_name='vertices.speed',dimension=2}
+  )
+  V_new    = E.find_or_create_attribute(
+     {attribute_name='vertices.speed',dimension=2}
+  )
+```
+
+Then we need a function to detect whether two particles have collided. We consider that two
+particles collide if they are nearer than a certain distance and if one of them is moving
+towards the other one:
+
+```lua
+radius2 = 0.001
+function choc(v1,v2)
+    local x1 = point[3*v1]
+    local y1 = point[3*v1+1]
+    local x2 = point[3*v2]
+    local y2 = point[3*v2+1]
+    local dx = x2-x1
+    local dy = y2-y1
+    local dist = dx*dx+dy*dy
+    if dist < radius2 then
+         local vx1 = V[2*v1]
+         local vy1 = V[2*v1+1]
+         local vx2 = V[2*v1]
+         local vy2 = V[2*v1+1]
+         if(
+             dx*vx1+dy*vy1 > 0.0 or
+             dx*vx2+dy*vy2 < 0.0
+         ) then
+	         return true
+         end
+    end
+    return false
+end
+```
+
+Then the function that makes two particles bounce if there was a choc.
+There are several possibilities that conserve momentum and kinetic energy.
+We do that as follows (and in addition, we multiply the speeds by a
+samping coefficient):
+
+```lua
+function bounce(v1,v2)
+   -- Damping of speed when there is a choc
+   local damp = 0.99
+
+   if not choc(v1,v2) then
+      return
+   end
+ 
+   local m1 = mass[v1]
+   local m2 = mass[v2]
+
+   local Vgx = (m1*V[2*v1]   + m2*V[2*v2]  ) / (m1+m2)
+   local Vgy = (m1*V[2*v1+1] + m2*V[2*v2+1]) / (m1+m2)
+
+   local Vgnorm = math.sqrt(Vgx*Vgx+Vgy*Vgy)
+
+   local Nx=-Vgy/Vgnorm
+   local Ny= Vgx/Vgnorm
+
+   local dot = V[2*v1]*Nx + V[2*v1+1]*Ny
+   V_new[2*v1  ] = damp * (V[2*v1]   - 2*dot*Nx)
+   V_new[2*v1+1] = damp * (V[2*v1+1] - 2*dot*Ny)
+
+   dot = V[2*v2]*Nx + V[2*v2+1]*Ny
+   V_new[2*v2  ] = damp * (V[2*v2]   - 2*dot*Nx)
+   V_new[2*v2+1] = damp * (V[2*v2+1] - 2*dot*Ny)
+
+end
+```
+
+Then we simply add the following code at the beginning of the
+`Euler_step()` function:
+```lua
+   NL.blas.copy(V, V_new) 
+   for v1=0,E.nb_vertices-1 do
+     for v2=v1+1,E.nb_vertices-1 do
+        bounce(v1,v2)
+     end
+   end
+   NL.blas.copy(V_new,V)
+```
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/Euler_02.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/Euler_02.lua`).
+
+It is by default initialized with two particles and specific speeds so that we are sure collisions will occur (for testing). Try other values of `N`.
+
+For `N` equal to 500 or larger, simulation starts to slow down a lot ! It is because we test all couples of particiles for collisions (`O(N^2)`). Can
+we do better ? 
+
+## Step 3: many particles (faster collisions)
 
 ## Step 4: the Gallouet-Merigot "a la Brenier" numerical scheme
 
