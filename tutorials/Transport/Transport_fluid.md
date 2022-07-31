@@ -514,5 +514,7 @@ This is where optimal transport enters the scene.
 
 ## Step 4: the Gallouet-Merigot "a la Brenier" numerical scheme
 
+[[OT_fluid.gif]]
 
+[[OT_fluid_detail.png]]
 
