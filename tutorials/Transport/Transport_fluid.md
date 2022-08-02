@@ -514,7 +514,90 @@ This is where optimal transport enters the scene.
 
 ## Step 4: the Gallouet-Merigot "a la Brenier" numerical scheme
 
+So what we have now is a simulation of a gas, with all the individual
+particles. To simulate a liquid, we need two things:
+- liquids are incompressible, and we need to add a new constraint for that;
+- we simulated each molecule individually. If we want a realistic
+  simulation, we will need to simulate many many molecules, and it is
+  going to cost too much. So we need to "make a step backward" to have
+  a wider view of the fluid, and simulate quantities at a coarser scale.
+
+We want to simulate what happens when one puts a heavy liquid on top of
+a lighter one, has [here](https://www.youtube.com/watch?v=r2FTlWhHF6w). 
+Then both liquids want to exchange positions, but incompressibility 
+makes things more difficult for them. First, at a microscopic scale,
+individual molecules exchange positions, which starts creating tiny
+vortices. These tiny vortices become larger and larger, at a faster
+and faster speed (it is called the Rayleigh-Taylor Instability). 
+
 [[OT_fluid.gif]]
+In simulation, it will look like the small animation above.
 
 [[OT_fluid_detail.png]]
+Let us see now how it works. We are going to decompose the fluid into
+elements. Each element will represent a set of molecules of the fluid,
+which means that the elements will be able to change shape, but not to
+change volume: they are not allowed to exchange molecules. But we said
+we are not going to represent individual molecules, so how does it
+work ? In fact consider you represent many many molecules in each 
+element. At the limit, there is an infinite number of molecules per
+element. So you can replace the individual molecules with integrated
+quantities over the cells.
 
+
+[[OT_fluid_cell.png]]
+So how do we describe the cells ? Each cell will depend on a set of
+parameters. These parameters are symbolized as big points on the figure
+above. For instance, if it was a Voronoi diagram, the parameters would
+be the side of the Voronoi diagram (but in fact it is slightly more
+complicated). So what we have to do now is just:
+- integrate Newton law `F = ma` with respect to space over the cells and transfer them to the
+parameters, which means take the limit when the number of molecules
+per cell tends to infinity;
+- integrate Newton law `F = ma` with respect to time, with discrete time-steps.
+
+So we need to see which forces we have:
+- there is gravity, this one is easy, just like before;
+- there is also pressure, that can be seen either as a force or as a
+constraint. Let us elaborate on that.
+
+### Brenier's point of view on incompressible fluids
+
+[[OT_fluid_cnstr_1.png]]
+On the figure above, we are in an abstract space, where each point
+represents a configuration of the fluid. In other words, each point
+is a "fluid configuration", with all the coordinates of all the 
+molecules of the fluid (the drawing is in 2D, but in fact it is
+a super-high-dimensional space !!!). 
+
+In this drawing, the "blob" represents the set of fluid configurations
+that correspond to an incompressible motion _(and here I mean the
+boundary of the blob, because this set of incompressible fluid
+configurations is of lower dimension than the set of all possible
+configurations)_. Hence a "valid" (that is, incompressible) fluid
+configuration is always on the boundary of the blob. 
+
+In this drawing, the "velocity" arrow represents all the velocities
+of all the molecules of the fluid (it is also of super high dimension). 
+Since we want the fluid to remain incompressible, this means that the
+point that represents the fluid configuration is supposed to remain on
+the curve. Thus, at any time, the velocity should be tangent to the curve.
+
+
+[[OT_fluid_cnstr_2.png]]
+But we are going to move through _discrete_ timesteps, which means that
+when moving between `t` and `t + delta t`, the fluid with "take off" a
+bit from the surface of the blob, so the idea is to reproject it onto
+the blob at each timesteps. How can we do that ? We need to find the
+orthogonal projection of any fluid configuration onto the set of
+incompressible configurations. 
+[Brenier's polar factorization theorem](https://onlinelibrary.wiley.com/doi/10.1002/cpa.3160440402)
+ [pdf](http://www.math.toronto.edu/~mccann/assignments/477/Brenier91.pdf)
+relates this projection with optimal transport (this is where optimal transport enters the scene).
+
+
+### The Gallouet-Merigot numerical scheme
+
+[[OT_fluid_cnstr_3.png]]
+
+[Reference](https://arxiv.org/abs/1605.00568)
