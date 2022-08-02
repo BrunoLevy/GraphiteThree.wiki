@@ -661,3 +661,14 @@ end
 
 The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/TaylorRaileigh_2d_in_lua.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/TaylorRaileigh_2d_in_lua.lua`).
 
+# References
+
+- [1] Polar Factorizartion and Monotone Rearrangement of Vector-Valued Functions, Yann Brenier, Comm. on Pure and Applied Math. [PDF](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.552.9046&rep=rep1&type=pdf).
+- [2] A Lagrangian scheme for the incompressible Euler equation using optimal transport, Thomas Gallouet and Quentin Merigot,
+     Foundations of Computational Math. [arXiv](https://arxiv.org/abs/1605.00568)
+- [3] Partial Optimal Transport for a Constant-Volume Lagrangian Mesh with Free Boundaries, Bruno Lévy, J. of Computational Physics 
+     [arXiv](https://arxiv.org/abs/2106.03936)
+- [4] Power particles: an incompressible fluid solver based on power diagrams, F. de Goes, C. Wallez, J. Huang, D. Pavlov and M. Desbrun,
+      ACM SIGGRAPH [ACM DL](https://dl.acm.org/doi/10.1145/2766901) [PDF](http://www.geometry.caltech.edu/pubs/dGWH+15.pdf)
+- [5] The power particle-in-cell method, Z. Qu, M. Li, F. de Goes and C. Jiang, ACM SIGGRAPH
+     [ACM DL](https://dl.acm.org/doi/10.1145/3528223.3530066)
