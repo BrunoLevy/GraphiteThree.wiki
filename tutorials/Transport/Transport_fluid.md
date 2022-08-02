@@ -535,6 +535,7 @@ and faster speed (it is called the Rayleigh-Taylor Instability).
 In simulation, it will look like the small animation above.
 
 [[OT_fluid_detail.png]]
+
 Let us see now how it works. We are going to decompose the fluid into
 elements. Each element will represent a set of molecules of the fluid,
 which means that the elements will be able to change shape, but not to
@@ -547,6 +548,7 @@ quantities over the cells.
 
 
 [[OT_fluid_cell.png]]
+
 So how do we describe the cells ? Each cell will depend on a set of
 parameters. These parameters are symbolized as big points on the figure
 above. For instance, if it was a Voronoi diagram, the parameters would
@@ -565,6 +567,7 @@ constraint. Let us elaborate on that.
 ### Brenier's point of view on incompressible fluids
 
 [[OT_fluid_cnstr_1.png]]
+
 On the figure above, we are in an abstract space, where each point
 represents a configuration of the fluid. In other words, each point
 is a "fluid configuration", with all the coordinates of all the 
@@ -587,6 +590,7 @@ _Put differently, the fluid configuration follows a geodesic on the blob_.
 
 
 [[OT_fluid_cnstr_2.png]]
+
 But we are going to move through _discrete_ timesteps, which means that
 when moving between `t` and `t + delta t`, the fluid with "take off" a
 bit from the surface of the blob, so the idea is to reproject it onto
