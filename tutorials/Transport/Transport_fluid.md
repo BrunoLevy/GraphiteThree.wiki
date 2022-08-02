@@ -512,7 +512,7 @@ simulate a liquid:
 This is where optimal transport enters the scene.
 
 
-## Step 4: the Gallouet-Merigot "a la Brenier" numerical scheme
+## Step 4: simulating incompressible liquids
 
 So what we have now is a simulation of a gas, with all the individual
 particles. To simulate a liquid, we need two things:
