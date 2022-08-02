@@ -531,6 +531,7 @@ vortices. These tiny vortices become larger and larger, at a faster
 and faster speed (it is called the Rayleigh-Taylor Instability). 
 
 [[OT_fluid.gif]]
+
 In simulation, it will look like the small animation above.
 
 [[OT_fluid_detail.png]]
@@ -582,6 +583,7 @@ of all the molecules of the fluid (it is also of super high dimension).
 Since we want the fluid to remain incompressible, this means that the
 point that represents the fluid configuration is supposed to remain on
 the curve. Thus, at any time, the velocity should be tangent to the curve.
+_Put differently, the fluid configuration follows a geodesic on the blob_.
 
 
 [[OT_fluid_cnstr_2.png]]
@@ -600,4 +602,58 @@ relates this projection with optimal transport (this is where optimal transport 
 
 [[OT_fluid_cnstr_3.png]]
 
-[Reference](https://arxiv.org/abs/1605.00568)
+Projecting the fluid onto the blob at each timestep would be too "brutal", so
+the idea in [Gallouet and Merigot's numerical scheme](https://arxiv.org/abs/1605.00568)
+is to attach a "spring" between the fluid configuration (that may be outside the blob) and its projection
+onto the blob. Then the fluid configuration will oscillate around the blob (see
+figure above, still in abstract space).
+
+[[OT_fluid_barycenters.png]]
+
+What was said was rather abstract, how does it work in practice ? In practice, we start with a set of
+points (left figure above). Then, as shown in the center figure,
+we compute the unique Laguerre diagram that has prescribed areas for
+the cells, using semi-discrete optimal transport see [this tutorial](Transport_program). In practice,
+the "projection onto the blob" corresponds to the centroids of the Laguerre cells. They are shown as
+white dots on the right figure. But instead of directly moving the points to the centroids of the
+Laguerre cell, we attach a "spring". It can be written as follows in Lua:
+
+```lua
+function Euler_step()
+   local OT = points.query_interface('OGF::MeshGrobTransport')
+ 
+   -- Timestep
+   local tau = 0.001    
+
+   -- Stiffness of the 'spring' pressure force that pulls the 
+   -- points towards the centroids
+   local epsilon = 0.004
+
+   -- Gravity on earth in m/s^2
+   local G = 9.81
+
+   local inveps2 = 1.0/(epsilon*epsilon)
+
+   -- Compute the centroids of the unique Laguerre diagram defined
+   -- from the points that has constant areas.
+   OT.compute_optimal_Laguerre_cells_centroids(
+      {Omega=Omega,centroids=centroid,weights=weight,mode='EULER_2D'}
+   )
+
+   -- Update forces, speeds and positions (Explicit Euler scheme, super simple !)
+   for v = 0,E.nb_vertices-1 do
+      -- Compute forces: F = spring_force(point, centroid) - m G Z
+      local Fx = inveps2 * (centroid[2*v]   - point[3*v]  )
+      local Fy = inveps2 * (centroid[2*v+1] - point[3*v+1]) - mass[v] * G
+      -- V += tau * a ; F = ma ==> V += tau * F / m
+      V[2*v]   = V[2*v]   + tau * Fx / mass[v]
+      V[2*v+1] = V[2*v+1] + tau * Fy / mass[v]
+      -- position += tau * V
+      point[3*v]   = point[3*v]   + tau*V[2*v]
+      point[3*v+1] = point[3*v+1] + tau*V[2*v+1]
+   end
+end
+```
+
+The complete program is available [here](https://github.com/BrunoLevy/GraphiteThree/blob/main/plugins/OGF/WarpDrive/programming_examples/Lua/advanced/TaylorRaileigh_2d_in_lua.lua). You can also load it from the `Examples...` menu of the text editor (`Examples.../WarpDrive/advanced/TaylorRaileigh_2d_in_lua.lua`).
+
