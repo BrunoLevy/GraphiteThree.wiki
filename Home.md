@@ -30,6 +30,7 @@ Manuals and tutorials
 ---------------------
   - [Generalities](generalities)
   - [Pointset processing and reconstruction](Points)
+  - [Surface remeshing and repair](Remeshing)
   - [Example data](Data)  
   - [Mesh commands reference](Mesh)
 
