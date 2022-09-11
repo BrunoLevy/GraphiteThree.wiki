@@ -8,8 +8,8 @@ Before starting, if you do not have it already, you will need to install
 the Graphite software (and its WarpDrive plugin, that is included
 in the distribution):
 
-- if you are under Windows, install pre-compiled package ([instructions here](https://github.com/BrunoLevy/GraphiteThree/wiki/installing_Windows))
-- if you are under Linux or MacOS, install Graphite from sources ([instructions here](https://github.com/BrunoLevy/GraphiteThree/wiki#installing))
+- if you are under Windows, install pre-compiled package ([instructions here](https://github.com/BrunoLevy/GraphiteThree/wiki/installing_Windows)). The `WarpDrive` plugin is included.
+- if you are under Linux or MacOS, install Graphite from sources ([instructions here](https://github.com/BrunoLevy/GraphiteThree/wiki#installing)). You will need to compile the `WarpDrive` plugin.
 
 ## Programming with Graphite
 
