@@ -22,8 +22,24 @@ To start it from Visual C++, right click on GRAPHITE/binaries/Graphite in the
 solution explorer and set it as the startup project. Then `<Ctrl><F5>`
 starts Graphite (or `<F5>` to start Graphite in the debugger).
 
-Additional information
-----------------------
+
+Compiling plugins
+-----------------
+
+Create the file `GraphiteThree/plugins/OGF/Plugins.txt` (you can copy
+`GraphiteThree/plugins/OGF/Plugins.txt.sample`) and for each plugin
+you want to compile, add a line with:
+```
+add_subdirectory(PluginName)
+```
+where PluginName is one of `WarpDrive` (optimal transport), `RayTracing` (to display
+transparent surfaces) or `gompy` (Python interoperability for Graphite).
+
+Then reconfigure and rebuild Graphite.
+
+Getting the latest version of submodules
+----------------------------------------
+
 To get latest version of submodules, in a terminal 
   (or using `git shell here` if you installed Tortoise git):
 ```
