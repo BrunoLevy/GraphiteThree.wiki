@@ -1,6 +1,6 @@
 # Graphite installation on Windows
 
-- Download `.zip` package [here](https://brunolevy.github.io/GraphiteThree/Releases/Windows/index.html)
+- Download `.zip` package [here](https://github.com/BrunoLevy/GraphiteThree/releases)
 - Uncompress the archive where you want
 - Click on `graphite.bat` to start it
 
