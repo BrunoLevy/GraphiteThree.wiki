@@ -43,8 +43,7 @@ Advanced tutorials
 
 Releases
 --------
-  - [Latest release (sources)](https://brunolevy.github.io/GraphiteThree/Releases/)
-  - [Precompiled Windows binaries](https://brunolevy.github.io/GraphiteThree/Releases/Windows/index.html)
+  - [Latest release](https://github.com/BrunoLevy/GraphiteThree/releases)
 
 Programmer's reference manual
 -----------------------------
