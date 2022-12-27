@@ -46,6 +46,10 @@ _Note: please take care of reviewing and respecting the license / terms of use f
 
 - [Ten24](https://ten24.info/sample-scan/)
 
+- [3D Scans](https://threedscans.com)
+
+- [Google research](https://app.gazebosim.org/GoogleResearch/fuel/collections/Scanned%20Objects%20by%20Google%20Research)
+
 ### Misc
 
 - [Thingyverse](https://www.thingiverse.com/)
