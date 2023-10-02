@@ -53,3 +53,5 @@ _Note: please take care of reviewing and respecting the license / terms of use f
 ### Misc
 
 - [Thingyverse](https://www.thingiverse.com/)
+- [Oded Stein](https://github.com/odedstein/meshes)
+- [Alec Jacobson](https://github.com/alecjacobson/common-3d-test-models)
