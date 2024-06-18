@@ -96,5 +96,14 @@ scene_graph.objects.R.save('difference.obj')
 
 There is a small difference as compared to scripts written in _Python in Graphite_ mode: when you start, no Graphite object exists, so you need to create the scenegraph. It is created using the Graphite object model, projected into Python, accessed through `gom.meta_types`. Note that `OGF::SceneGraph`'s constructor needs the interpreter (`gom`) as an argument (_which may seem weird, but there can be several interpreters running, for instance when Graphite runs programs in Lua and in Python simultaneously_). Once the scenegraph is created, you can manipulate it just as we previously did in Graphite.
 
+Jupyter notebooks
+-----------------
+
+WIP
+
+Tips and tricks
+---------------
+
+WIP
 
 
