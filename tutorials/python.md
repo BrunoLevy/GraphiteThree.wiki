@@ -96,6 +96,113 @@ scene_graph.objects.R.save('difference.obj')
 
 There is a small difference as compared to scripts written in _Python in Graphite_ mode: when you start, no Graphite object exists, so you need to create the scenegraph. It is created using the Graphite object model, projected into Python, accessed through `gom.meta_types`. Note that `OGF::SceneGraph`'s constructor needs the interpreter (`gom`) as an argument (_which may seem weird, but there can be several interpreters running, for instance when Graphite runs programs in Lua and in Python simultaneously_). Once the scenegraph is created, you can manipulate it just as we previously did in Graphite.
 
+An example script: manifold harmonics
+-------------------------------------
+
+We shall now see how to compute the vibration modes of a violin and display them using pyPlotLib.
+
+The Python script is available in Graphite's Python programming examples (use the `Programs` module, and load it from the `Examples->Python` menu). You can also get the raw file from the repository [here](https://raw.githubusercontent.com/BrunoLevy/GraphiteThree/main/lib/programming_examples/Python/manifold_harmonics_2d.py).
+
+Let us see how this file works, chunk by chunk. First thing, we'll need to import a couple of modules:
+
+```Python
+import sys,math,numpy,os.path
+```
+
+It is easy to write scripts that work in both _Python in Graphite_ and _Graphite in Python_ modes, just start your script as follows:
+
+```Python
+if not 'gom' in globals():
+   import gompy
+   scene_graph = gom.meta_types.OGF.SceneGraph.create(interpreter=gom)
+else:
+    # pyplot accesses sys.argv[0] that is not initialized by Graphite
+    sys.argv =  ['graphite']
+```
+
+If we are in _Graphite in Python_ mode, then `gom` does not exists, so we import `gompy` and create the scenegraph. Else there is a tiny thing to do to make pyplotlib happy.
+
+Then we load the `.obj` file with the violin's geometry (or create an octogon if the file was not present). The `PROJECT_ROOT` gom environement variable points to the Graphite installation (_note: it is not a true environment variable, it is internal to Graphite_).
+
+```Python
+file = gom.get_environment_value('PROJECT_ROOT')+'/lib/data/violin.obj'   
+   
+if os.path.isfile(file):
+   scene_graph.load_object(file)
+else:
+   scene_graph.create_object('Mesh','S').I.Shapes.create_ngon(nb_edges=8)
+S = scene_graph.current()
+```
+
+Then we remesh the object, and compute the manifold harmonics:
+
+```Python
+S.I.Surface.remesh_smooth(nb_points=500)
+R = scene_graph.objects.remesh
+R.I.Spectral.compute_manifold_harmonics(nb_eigens=100)
+```
+
+The command `remesh_smooth()` creates by default a surface named `remesh` (can be changed with its arguments). It is then accessed through `scene_graph.objects.remesh`.
+
+Now we are going to display the result using matplotlib. So we need to import a couple of packages:
+
+```Python
+import matplotlib.pyplot as plt
+import matplotlib.tri as mtri
+import matplotlib.cm as cm
+```
+
+Matplotlib uses numpy arrays. There is a way of seeing Graphite objects, their point coordinates and their attributes as numpy arrays, as follows:
+
+```Python
+XYZ = numpy.asarray(R.I.Editor.find_attribute('vertices.point'))
+VV  = numpy.asarray(R.I.Editor.find_attribute('vertices.eigen'))
+T   = numpy.asarray(R.I.Editor.get_triangles())
+X = XYZ[:,0]
+Y = XYZ[:,1]
+```
+
+This reads the points coordinates (`XYZ`), the manifold harmonics (`VV`), the mesh triangle indices (`T`) using the `Editor` interface of the `MeshGrob` class. The `Editor` interface provides a low-level access to the mesh, its geometry and attributes. Interestingly, no memory is copied. It can be also used to modify the coordinates of the mesh vertices.
+
+Finally, the `X` and `Y` components of the points coordinates are extracted in separate arrays.
+
+Now that everything is accessible through standard numpy arrays, we can display nice contours using pyplotlib, as follows:
+
+[[MH_violin.png]]
+
+```Python
+triang = mtri.Triangulation(X,Y,T)
+
+def plot_eigen(n):
+   plt.gca().set_aspect('equal')
+   plt.tricontourf(triang, VV[:,n])
+   plt.triplot(triang,'k-')
+   plt.title('eigen' + str(n))
+
+   
+def highres_contours_plot_eigen(n):   
+   plt.gca().set_aspect('equal')
+#  plt.triplot(triang, lw=0.5, color='white')
+   z = VV[:,n]
+   refiner = mtri.UniformTriRefiner(triang)
+   tri_refi, z_test_refi = refiner.refine_field(z, subdiv=3)
+   zmin = numpy.amin(z)
+   zmax = numpy.amax(z)
+   levels = numpy.arange(zmin, zmax, 0.03*(zmax-zmin))
+   cmap = cm.get_cmap(name='terrain', lut=None)
+   plt.tricontourf(tri_refi, z_test_refi, levels=levels, cmap=cmap)
+   plt.tricontour(tri_refi, z_test_refi, levels=levels,
+               colors=['0.25', '0.5', '0.5', '0.5', '0.5'],
+               linewidths=[1.0, 0.5, 0.5, 0.5, 0.5])
+   plt.title('eigen' + str(n))
+
+plt.figure()
+for n in range(1,5):
+   plt.subplot(220+n)
+   highres_contours_plot_eigen(n*10)
+plt.show()
+```
+
 Jupyter notebooks
 -----------------
 
