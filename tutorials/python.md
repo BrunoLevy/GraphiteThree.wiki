@@ -1,1 +1,27 @@
 # Scripting Graphite in Python and Jupyter notebook
+
+Graphite can be scripted in Python, in two different ways (either "Python in Graphite" or
+"Graphite in Python"). Both ways rely on the `gompy` plugin, so the first thing to do
+is to compile it (for now you need to do it, in the future there will be precompiled wheels)
+
+Installing Python
+-----------------
+You need to install Python3.
+- Under Linux, you can use the standard distribution package. You will need to install also
+  the development package (`python3-xxx-dev`)
+- Under Windows, I recommend the [Anaconda](https://www.anaconda.com/download) distribution
+
+Compiling `gompy`
+-----------------
+
+1) Edit `GraphiteThree/plugins/OGF/plugins.txt`, add the following line:
+```
+   add_subdirectory(gompy)
+```
+
+2) Re-build Graphite. You will need to re-configure (`configure.sh` or `configure.bat`) then build with `CMake`
+   (follow the instructions [here](https://github.com/BrunoLevy/GraphiteThree/wiki#installing))
+
+Testing if `gompy` works
+------------------------
+
