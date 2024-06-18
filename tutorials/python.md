@@ -1,7 +1,7 @@
 # Scripting Graphite in Python and Jupyter notebook
 
-Graphite can be scripted in Python, in two different ways (either "Python in Graphite" or
-"Graphite in Python"). Both ways rely on the `gompy` plugin, so the first thing to do
+Graphite can be scripted in Python, in two different ways (either _Python in Graphite_ or
+_Graphite in Python_). Both ways rely on the `gompy` plugin, so the first thing to do
 is to compile it (for now you need to do it, in the future there will be precompiled wheels)
 
 Installing Python
@@ -51,7 +51,7 @@ Then we create a sphere. If you were doing that manually, you would use the menu
 
 OK, so we do that a second time to create another sphere, shifted to the right. If you press `<F5>` now, you will see both spheres appearing.
 
-Now we can compute the difference between both spheres and hide the initial spheres, as follows:
+Now we can compute the difference between both spheres and hide the initial spheres, as follows (press '<F5>' again to see the result):
 
 ```Python
 S1.I.Surface.compute_difference(other='S2',result='difference')
@@ -60,4 +60,28 @@ S2.visible=False
 ```
 
 Note that the command takes as argument the names of the objects, not the objects, this is a common source of errors. (It is so  because in the interface the user selects the name of the objects in a pulldown menu). 
+
+_Graphite in Python_ mode
+-------------------------
+
+[[install_gompy.png]]
+
+Let us see now how Graphite commands can be imported in an existing Python environment. Graphite has a built-in tool to do that, it is available from the `Programs` module, `Examples->Python` menu, `install_gompy.lua` entry, as shown in the Figure above. Run the script with `<F5>`, this will install `gompy` in the first writeable Python environment declared in `PYTHON_PATH` (_If you want to install `gompy` in a specific Python environment, make sure it appears first in `PYTHON_PATH` before starting Graphite_). This will copy Graphite and Geogram DLLs/shared objects to the Python environment, and generate a small Python initialization code.
+
+Now you can use all Graphite commands in Python ! Start your Python interpreter and import Graphite's module (`gompy`). If everything goes well, you should see something like:
+
+```
+$ python3
+Python 3.10.12 (main, Nov 20 2023, 15:14:05) [GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import gompy
+o-[ModuleMgr   ] Loading module: luagrob
+o-[ModuleMgr   ] Loading module: mesh
+o-[ModuleMgr   ] Loading module: voxel
+>>> 
+```
+
+
+
+
 
