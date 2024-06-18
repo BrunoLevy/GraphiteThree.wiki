@@ -307,7 +307,8 @@ plt.show()
 
 Tips and tricks
 ---------------
+- use autocompletion (`<tab>` key), works in Graphite, in Python interpreter and in Jupyter
+- use the documentation: in Jupyter Notebook, push `<shift>` then `<tab>` twice right after an object or function name
 
-WIP
 
 
