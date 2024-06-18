@@ -34,9 +34,30 @@ Testing if `gompy` works
 An example: computing the difference between two spheres
 --------------------------------------------------------
 
+Let us now create a more interesting program. First thing, we will create two spheres, as follows:
+
 ```Python
-   S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
-   S1.I.Shapes.create_sphere(center='0 0 0')
-   S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
-   S2.I.Shapes.create_sphere(center='0 0 0.5')
+#   Python
+scene_graph.clear()
+S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
+S1.I.Shapes.create_sphere(center='0 0 0')
+S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
+S2.I.Shapes.create_sphere(center='0.5 0 0')
 ```
+
+Everything that you can do in the Graphite interface, you can script it in Python. The `scene_graph` is the main Graphite object, that contains all the shapes that you will create. In the first line, we clear it (then when running the script multiple times, you will restart from a fresh scenegraph). Then we create a mesh. Objects are created in the scenegraph using the `create_object` function, that takes the classname of the object (it will be nearly always `OGF::MeshGrob`, but there are other Graphite object classes that you can use, for voxel objects for instance). Then it takes the name of the object, as it will appear in the left toolbar of Graphite.
+
+Then we create a sphere. If you were doing that manually, you would use the menu `Surface->Shapes->create sphere`. Programatically, the menus correspond to `Interface`s. A Graphite object can have multiple `Interface`s, they are accessed through `object.I.xxx` where `xxx` is the interface name. Note that Graphite's programming editor has automatic completion, it helps a lot ! By hovering a word in the editor, you also obtain some documentation in a help bubble.
+
+OK, so we do that a second time to create another sphere, shifted to the right. If you press `<F5>` now, you will see both spheres appearing.
+
+Now we can compute the difference between both spheres and hide the initial spheres, as follows:
+
+```Python
+S1.I.Surface.compute_difference(other='S2',result='difference')
+S1.visible=False
+S2.visible=False
+```
+
+Note that the command takes as argument the names of the objects, not the objects, this is a common source of errors. (It is so  because in the interface the user selects the name of the objects in a pulldown menu). 
+
