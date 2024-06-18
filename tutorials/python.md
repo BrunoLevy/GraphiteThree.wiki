@@ -128,16 +128,15 @@ Then we load the `.obj` file with the violin's geometry (or create an octogon if
 file = gom.get_environment_value('PROJECT_ROOT')+'/lib/data/violin.obj'   
    
 if os.path.isfile(file):
-   scene_graph.load_object(file)
+   S = scene_graph.load_object(file)
 else:
-   scene_graph.create_object('Mesh','S').I.Shapes.create_ngon(nb_edges=8)
-S = scene_graph.current()
+   S = scene_graph.create_object('Mesh','S').I.Shapes.create_ngon(nb_edges=8)
 ```
 
 Then we remesh the object, and compute the manifold harmonics:
 
 ```Python
-S.I.Surface.remesh_smooth(nb_points=500)
+S.I.Surface.remesh_smooth(nb_points=500,remesh_name='remesh')
 R = scene_graph.objects.remesh
 R.I.Spectral.compute_manifold_harmonics(nb_eigens=100)
 ```
@@ -179,10 +178,8 @@ def plot_eigen(n):
    plt.triplot(triang,'k-')
    plt.title('eigen' + str(n))
 
-   
 def highres_contours_plot_eigen(n):   
    plt.gca().set_aspect('equal')
-#  plt.triplot(triang, lw=0.5, color='white')
    z = VV[:,n]
    refiner = mtri.UniformTriRefiner(triang)
    tri_refi, z_test_refi = refiner.refine_field(z, subdiv=3)
