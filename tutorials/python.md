@@ -81,7 +81,20 @@ o-[ModuleMgr   ] Loading module: voxel
 >>> 
 ```
 
+Now you can write some Python scripts. Here is a small example program that computes the difference between two spheres and saves it to a file:
 
+```Python
+import gompy
+scene_graph = gom.meta_types.OGF.SceneGraph.create(interpreter=gom)
+S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
+S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
+S1.I.Shapes.create_sphere(center='0 0 0')
+S2.I.Shapes.create_sphere(center='0 0 0.5')
+S1.I.Surface.compute_difference(other='S2',result='R')
+scene_graph.objects.R.save('difference.obj')
+```
+
+There is a small difference as compared to scripts written in _Python in Graphite_ mode: when you start, no Graphite object exists, so you need to create the scenegraph. It is created using the Graphite object model, projected into Python, accessed through `gom.meta_types`. Note that `OGF::SceneGraph`'s constructor needs the interpreter (`gom`) as an argument (_which may seem weird, but there can be several interpreters running, for instance when Graphite runs programs in Lua and in Python simultaneously_). Once the scenegraph is created, you can manipulate it just as we previously did in Graphite.
 
 
 
