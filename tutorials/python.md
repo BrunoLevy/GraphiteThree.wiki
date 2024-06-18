@@ -209,7 +209,9 @@ Using `gompy` in Jupyter notebooks works just the same. Start jupyter notebook f
 $ jupyter-notebook
 ```
 
-Let us see how to do the same example in Jupyter. First, create a new notebook called `MH2d`. Then, create a cell with:
+We shall see now how to do the same example in Jupyter. The notebook is here: [MH2D.ipynb](MH2D.ipynb). Let us create it step by step:
+
+First, create a new notebook called `MH2d`. Then, create a cell with:
 ```Python
 %matplotlib inline
 import gompy
