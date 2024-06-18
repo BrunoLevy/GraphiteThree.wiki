@@ -66,7 +66,8 @@ _Graphite in Python_ mode
 
 [[install_gompy.png]]
 
-Let us see now how Graphite commands can be imported in an existing Python environment. Graphite has a built-in tool to do that, it is available from the `Programs` module, `Examples->Python` menu, `install_gompy.lua` entry, as shown in the Figure above. Run the script with `<F5>`, this will install `gompy` in the first writeable Python environment declared in `PYTHON_PATH` (_If you want to install `gompy` in a specific Python environment, make sure it appears first in `PYTHON_PATH` before starting Graphite_). This will copy Graphite and Geogram DLLs/shared objects to the Python environment, and generate a small Python initialization code.
+Let us see now how Graphite commands can be imported in an existing Python environment. Graphite has a built-in tool to do that, it is available from the `Programs` module, `Examples->Python` menu, `install_gompy.lua` entry, as shown in the Figure above. Run the script with `<F5>`, this will install `gompy` in the first writeable Python environment declared in `PYTHON_PATH` (_If you want to install `gompy` in a specific Python environment, make sure it appears first in `PYTHON_PATH` before starting Graphite_). This generates a small Python initialization code, that loads
+Graphite DLLs/shared objects into the Python interpreter and connects the functions to it (_Do not delete Graphite after that, only a tiny Python script with references to Graphite library is generated in the Python environment, the DLLs/shared objects are not copied_).
 
 Now you can use all Graphite commands in Python ! Start your Python interpreter and import Graphite's module (`gompy`). If everything goes well, you should see something like:
 
@@ -85,7 +86,7 @@ Now you can write some Python scripts. Here is a small example program that comp
 
 ```Python
 import gompy
-scene_graph = gom.meta_types.OGF.SceneGraph.create(interpreter=gom)
+scene_graph = gom.meta_types.OGF.SceneGraph.create()
 S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
 S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
 S1.I.Shapes.create_sphere(center='0 0 0')
@@ -94,7 +95,7 @@ S1.I.Surface.compute_difference(other='S2',result='R')
 scene_graph.objects.R.save('difference.obj')
 ```
 
-There is a small difference as compared to scripts written in _Python in Graphite_ mode: when you start, no Graphite object exists, so you need to create the scenegraph. It is created using the Graphite object model, projected into Python, accessed through `gom.meta_types`. Note that `OGF::SceneGraph`'s constructor needs the interpreter (`gom`) as an argument (_which may seem weird, but there can be several interpreters running, for instance when Graphite runs programs in Lua and in Python simultaneously_). Once the scenegraph is created, you can manipulate it just as we previously did in Graphite.
+There is a small difference as compared to scripts written in _Python in Graphite_ mode: when you start, no Graphite object exists, so you need to create the scenegraph. It is created using the Graphite object model, projected into Python, accessed through `gom.meta_types`. Once the scenegraph is created, you can manipulate it just as we previously did in Graphite.
 
 An example script: manifold harmonics
 -------------------------------------
@@ -114,7 +115,7 @@ It is easy to write scripts that work in both _Python in Graphite_ and _Graphite
 ```Python
 if not 'gom' in globals():
    import gompy
-   scene_graph = gom.meta_types.OGF.SceneGraph.create(interpreter=gom)
+   scene_graph = gom.meta_types.OGF.SceneGraph.create()
 else:
     # pyplot accesses sys.argv[0] that is not initialized by Graphite
     sys.argv =  ['graphite']
@@ -203,7 +204,100 @@ plt.show()
 Jupyter notebooks
 -----------------
 
-WIP
+Using `gompy` in Jupyter notebooks works just the same. Start jupyter notebook from the Python environment where you installed `gompy`:
+```
+$ jupyter-notebook
+```
+
+Let us see how to do the same example in Jupyter. First, create a new notebook called `MH2d`. Then, create a cell with:
+```Python
+%matplotlib inline
+import gompy
+scene_graph = gom.meta_types.OGF.SceneGraph.create()
+```
+
+Run the cell, create a new cell with:
+```Python
+file = gom.get_environment_value('PROJECT_ROOT')+'/lib/data/violin.obj'
+S = scene_graph.load_object(file)
+```
+This will load the mesh from the `violin.obj` file shipped with Graphite. Now we can remesh it and compute the Manifold Harmonics:
+```Python
+S.I.Surface.remesh_smooth(nb_points=1000,remesh_name='remesh')
+R = scene_graph.objects.remesh
+R.I.Spectral.compute_manifold_harmonics(nb_eigens=100)
+```
+Then, we access the mesh and computed values as NumPy arrays:
+```Python
+import numpy
+XYZ = numpy.asarray(R.I.Editor.find_attribute('vertices.point'))
+VV  = numpy.asarray(R.I.Editor.find_attribute('vertices.eigen'))
+T   = numpy.asarray(R.I.Editor.get_triangles())
+X = XYZ[:,0]
+Y = XYZ[:,1]
+```
+A good thing with Jupyter notebooks is that we can easily generate intermediate visualizations at any step. Let us take a look at our mesh:
+```Python
+import matplotlib.pyplot as plt
+import matplotlib.tri as mtri
+import matplotlib.cm as cm
+
+triang = mtri.Triangulation(X,Y,T)
+
+plt.figure(figsize=(16,8))   
+plt.triplot(triang)
+plt.show()
+```
+Now we can take a look at the Manifold Harmonics. For that we define a new function:
+```Python
+def plot_eigen(n):
+   plt.gca().set_aspect('equal')
+   plt.tricontourf(triang, VV[:,n])
+   plt.triplot(triang,'k-')
+   plt.title('eigen' + str(n))
+```
+And use it as follows:
+```Python3
+plt.figure(figsize=(16,8))   
+     
+for n in range(1,5):
+   plt.subplot(220+n)
+   plot_eigen(n*10)
+    
+plt.show()
+```
+To better see the variations of the Manifold Harmonics, one can use isocontour lines, as follows:
+```Python
+def highres_contours_plot_eigen(n):   
+   plt.gca().set_aspect('equal')
+   z = VV[:,n]
+   refiner = mtri.UniformTriRefiner(triang)
+   tri_refi, z_test_refi = refiner.refine_field(z, subdiv=3)
+   zmin = numpy.amin(z)
+   zmax = numpy.amax(z)
+   levels = numpy.arange(zmin, zmax, 0.04*(zmax-zmin))
+   cmap = cm.get_cmap(name='terrain', lut=None)
+   plt.tricontourf(tri_refi, z_test_refi, levels=levels, cmap=cmap)
+   x = plt.tricontour(tri_refi, z_test_refi, levels=levels,
+               colors=['0.25', '0.5', '0.5', '0.5', '0.5'],
+               linewidths=[1.0, 0.5, 0.5, 0.5, 0.5])
+   plt.title('eigen' + str(n))
+
+plt.figure(figsize=(9,9))
+highres_contours_plot_eigen(58)
+plt.show()
+```
+... you can also display several ones on the same figure:
+```Python
+plt.figure(figsize=(9,9))
+   
+for n in range(1,5):
+   plt.subplot(220+n)
+   highres_contours_plot_eigen(n*10)
+
+plt.show()
+```
+
 
 Tips and tricks
 ---------------
