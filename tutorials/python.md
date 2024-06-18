@@ -97,6 +97,47 @@ scene_graph.objects.R.save('difference.obj')
 
 There is a small difference as compared to scripts written in _Python in Graphite_ mode: when you start, no Graphite object exists, so you need to create the scenegraph. It is created using the Graphite object model, projected into Python, accessed through `gom.meta_types`. Once the scenegraph is created, you can manipulate it just as we previously did in Graphite.
 
+Using polyscope
+---------------
+
+You may find it not super convenient to create objects in the Python script and visualize them in an external program. Fortunately there is [Polyscope](https://github.com/nmwsharp/polyscope), an easy-to-use library to visualize polygon meshes (and much more), and it has Python bindings that take numpy arrays. It can be installed through `pip`:
+```
+$ pip install polyscope
+```
+
+Let us see how to make it display a Graphite mesh:
+
+[[polyscope_boolean.png]]
+
+```Python
+import polyscope as ps
+import numpy as np
+import gompy # import it *after* polyscope, else it makes polyscope crash
+
+def register_graphite_object(O):
+   pts = np.asarray(O.I.Editor.find_attribute('vertices.point'))
+   tri = np.asarray(O.I.Editor.get_triangles())
+   ps.register_surface_mesh(O.name,pts,tri)
+
+def register_graphite_objects():
+   for i in dir(scene_graph.objects):
+       register_graphite_object(scene_graph.resolve(i))
+   
+scene_graph = gom.meta_types.OGF.SceneGraph.create()
+S1 = scene_graph.create_object('Mesh','S1')
+S1.I.Shapes.create_sphere(center='0 0 0')
+S2 = scene_graph.create_object('Mesh','S2')
+S2.I.Shapes.create_sphere(center='0.5 0 0')
+S1.I.Surface.compute_intersection('S2','S')
+
+ps.init()
+register_graphite_objects()
+ps.show()
+```
+
+The function `register_graphite_objects()` sends the whole Graphite scenegraph to polyscope, that displays it when entering its event loop with `ps.show()`. Graphite and polyscope were developed independently, but since they both have a NumPy API, they can talk together, and this happens without copying any data.
+
+
 An example script: manifold harmonics
 -------------------------------------
 
