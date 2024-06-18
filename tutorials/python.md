@@ -248,6 +248,8 @@ plt.figure(figsize=(16,8))
 plt.triplot(triang)
 plt.show()
 ```
+[[jupyter_MH_mesh.png]]
+
 Now we can take a look at the Manifold Harmonics. For that we define a new function:
 ```Python
 def plot_eigen(n):
@@ -266,6 +268,7 @@ for n in range(1,5):
     
 plt.show()
 ```
+[[jupyter_MH_1.png]]
 To better see the variations of the Manifold Harmonics, one can use isocontour lines, as follows:
 ```Python
 def highres_contours_plot_eigen(n):   
@@ -287,6 +290,7 @@ plt.figure(figsize=(9,9))
 highres_contours_plot_eigen(58)
 plt.show()
 ```
+[[jupyter_MH_2.png]]
 ... you can also display several ones on the same figure:
 ```Python
 plt.figure(figsize=(9,9))
@@ -297,7 +301,7 @@ for n in range(1,5):
 
 plt.show()
 ```
-
+[[jupyter_MH_3.png]]
 
 Tips and tricks
 ---------------
