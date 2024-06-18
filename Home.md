@@ -6,6 +6,10 @@
 Graphite is an experimental 3D modeler, built around
 [geogram](https://github.com/BrunoLevy/geogram). 
 
+It has [Pointset processing and reconstruction](Points), 
+[Surface remeshing and repair](Remeshing) and many other functionalities,
+see [Mesh commands reference](Mesh) for the complete list.
+
 It contains the main results in Geometry Processing from the former
 ALICE Inria project, that is, more than 30 research articles published
 in ACM SIGGRAPH, ACM Transactions on Graphics, Symposium on Geometry 
@@ -38,7 +42,8 @@ Manuals and tutorials
 
 Advanced tutorials
 ------------------
-  - [Scripting Graphite](scripting)
+  - [Scripting Graphite in Lua](scripting)
+  - [Scripting Graphite in Python and Jupyter Notebook](python)
   - [Optimal transport](Transport)
 
 Releases
