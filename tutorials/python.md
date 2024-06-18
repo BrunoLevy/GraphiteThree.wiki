@@ -25,3 +25,8 @@ Compiling `gompy`
 Testing if `gompy` works
 ------------------------
 
+[[programs_python.png]]
+
+1) start Graphite, open the `Programs` module (left toolbar, see Figure)
+2) in the `File` menu of the `Programs` module, select `New->Python`. _If the entry is not there in the menu, it means that `gompy` was not properly compiled or installed_
+3) in the editor, type `print("hello from Python")` then run the program by pressing `<F5>`
