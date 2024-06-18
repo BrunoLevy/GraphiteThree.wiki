@@ -308,7 +308,31 @@ plt.show()
 Tips and tricks
 ---------------
 - use autocompletion (`<tab>` key), works in Graphite, in Python interpreter and in Jupyter
-- use the documentation: in Jupyter Notebook, push `<shift>` then `<tab>` twice right after an object or function name
-
-
+- use the documentation: in Jupyter Notebook, push `<shift>` then `<tab>` twice right after an object or function name. You can also print the `__doc__` attribute, for instance:
+```Python
+S = scene_graph.load_object(filename)
+print(S.I.Spectral.compute_manifold_harmonics.__doc__)
+```
+and this will say:
+```
+GOM function
+============
+OGF::MeshGrobSpectralCommands::compute_manifold_harmonics(nb_eigens,discretization,attribute,shift,nb_eigens_per_band,print_spectrum)
+Computes manifold harmonics (Laplacien eigenfunctions)
+Parameters
+==========
+nb_eigens : unsigned int = 30
+number of eigenfunctions to compute
+discretization : GEO::LaplaceBeltramiDiscretization = FEM_P1_LUMPED
+discretization of the Laplace Beltrami operator
+attribute : std::string = 'eigen'
+name of the attribute used to store the eigenvectors
+shift : double = 0
+eigen shift applied to explore a certain part of the spectrum.
+nb_eigens_per_band : unsigned int = 0
+if non-zero, use band-by-band computation.
+print_spectrum : bool = false
+if true, prints eigenvalue to the terminal.
+```
+- The list of all commands that one can apply to a mesh is [here](https://github.com/BrunoLevy/GraphiteThree/wiki/Mesh). Note that the interface to use may differ from the menu name.
 
