@@ -30,3 +30,13 @@ Testing if `gompy` works
 1) start Graphite, open the `Programs` module (left toolbar, see Figure)
 2) in the `File` menu of the `Programs` module, select `New->Python`. _If the entry is not there in the menu, it means that `gompy` was not properly compiled or installed_
 3) in the editor, type `print("hello from Python")` then run the program by pressing `<F5>`
+
+An example: computing the difference between two spheres
+--------------------------------------------------------
+
+```Python
+   S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
+   S1.I.Shapes.create_sphere(center='0 0 0')
+   S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
+   S2.I.Shapes.create_sphere(center='0 0 0.5')
+```
