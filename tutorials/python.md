@@ -40,9 +40,9 @@ Let us now create a more interesting program. First thing, we will create two sp
 #   Python
 scene_graph.clear()
 S1 = scene_graph.create_mesh('S1')
-S1.I.Shapes.create_sphere(center=[0 0 0])
+S1.I.Shapes.create_sphere(center=[0,0,0])
 S2 = scene_graph.create_mesh('S2')
-S2.I.Shapes.create_sphere(center=[0.5 0 0])
+S2.I.Shapes.create_sphere(center=[0.5,0,0])
 ```
 
 Everything that you can do in the Graphite interface, you can script it in Python. The `scene_graph` is the main Graphite object, that contains all the shapes that you will create. In the first line, we clear it (then when running the script multiple times, you will restart from a fresh scenegraph). Then we create a mesh. Objects are created in the scenegraph using the `create_mesh` function, that takes the name of the mesh to create as an argument, as it will appear in the left toolbar of Graphite. There also exists a `create_object` function that takes the classname of the object (if set to `OGF::MeshGrob`, it does the same thing as `create_mesh`, and there are other Graphite object classes that you can use, for voxel objects for instance).
@@ -87,8 +87,8 @@ import gompy
 scene_graph = gom.meta_types.OGF.SceneGraph.create()
 S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
 S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
-S1.I.Shapes.create_sphere(center=[0 0 0])
-S2.I.Shapes.create_sphere(center=[0 0 0.5])
+S1.I.Shapes.create_sphere(center=[0,0,0])
+S2.I.Shapes.create_sphere(center=[0,0,0.5])
 S1.I.Surface.compute_difference(other=S2,result='R')
 scene_graph.objects.R.save('difference.obj')
 ```
@@ -123,9 +123,9 @@ def register_graphite_objects():
 
 scene_graph = gom.meta_types.OGF.SceneGraph.create()
 S1 = scene_graph.create_object('Mesh','S1')
-S1.I.Shapes.create_sphere(center=[0 0 0])
+S1.I.Shapes.create_sphere(center=[0,0,0])
 S2 = scene_graph.create_object('Mesh','S2')
-S2.I.Shapes.create_sphere(center=[0.5 0 0])
+S2.I.Shapes.create_sphere(center=[0.5,0,0])
 S1.I.Surface.compute_intersection(S2,'S')
 
 ps.init()
