@@ -39,27 +39,25 @@ Let us now create a more interesting program. First thing, we will create two sp
 ```Python
 #   Python
 scene_graph.clear()
-S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
-S1.I.Shapes.create_sphere(center='0 0 0')
-S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
-S2.I.Shapes.create_sphere(center='0.5 0 0')
+S1 = scene_graph.create_mesh('S1')
+S1.I.Shapes.create_sphere(center=[0 0 0])
+S2 = scene_graph.create_mesh('S2')
+S2.I.Shapes.create_sphere(center=[0.5 0 0])
 ```
 
-Everything that you can do in the Graphite interface, you can script it in Python. The `scene_graph` is the main Graphite object, that contains all the shapes that you will create. In the first line, we clear it (then when running the script multiple times, you will restart from a fresh scenegraph). Then we create a mesh. Objects are created in the scenegraph using the `create_object` function, that takes the classname of the object (it will be nearly always `OGF::MeshGrob`, but there are other Graphite object classes that you can use, for voxel objects for instance). Then it takes the name of the object, as it will appear in the left toolbar of Graphite.
+Everything that you can do in the Graphite interface, you can script it in Python. The `scene_graph` is the main Graphite object, that contains all the shapes that you will create. In the first line, we clear it (then when running the script multiple times, you will restart from a fresh scenegraph). Then we create a mesh. Objects are created in the scenegraph using the `create_mesh` function, that takes the name of the mesh to create as an argument, as it will appear in the left toolbar of Graphite. There also exists a `create_object` function that takes the classname of the object (if set to `OGF::MeshGrob`, it does the same thing as `create_mesh`, and there are other Graphite object classes that you can use, for voxel objects for instance).
 
 Then we create a sphere. If you were doing that manually, you would use the menu `Surface->Shapes->create sphere`. Programatically, the menus correspond to `Interface`s. A Graphite object can have multiple `Interface`s, they are accessed through `object.I.xxx` where `xxx` is the interface name. Note that Graphite's programming editor has automatic completion, it helps a lot ! By hovering a word in the editor, you also obtain some documentation in a help bubble.
 
 OK, so we do that a second time to create another sphere, shifted to the right. If you press `<F5>` now, you will see both spheres appearing.
 
-Now we can compute the difference between both spheres and hide the initial spheres, as follows (press '<F5>' again to see the result):
+Now we can compute the difference between both spheres and hide the initial spheres (to better see the result), as follows (press '<F5>' again to see the result):
 
 ```Python
-S1.I.Surface.compute_difference(other='S2',result='difference')
+S1.I.Surface.compute_difference(other=S2,result='difference')
 S1.visible=False
 S2.visible=False
 ```
-
-Note that the command takes as argument the names of the objects, not the objects, this is a common source of errors. (It is so  because in the interface the user selects the name of the objects in a pulldown menu). 
 
 _Graphite in Python_ mode
 -------------------------
@@ -79,7 +77,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 o-[ModuleMgr   ] Loading module: luagrob
 o-[ModuleMgr   ] Loading module: mesh
 o-[ModuleMgr   ] Loading module: voxel
->>> 
+>>>
 ```
 
 Now you can write some Python scripts. Here is a small example program that computes the difference between two spheres and saves it to a file:
@@ -89,9 +87,9 @@ import gompy
 scene_graph = gom.meta_types.OGF.SceneGraph.create()
 S1 = scene_graph.create_object(classname='OGF::MeshGrob',name='S1')
 S2 = scene_graph.create_object(classname='OGF::MeshGrob',name='S2')
-S1.I.Shapes.create_sphere(center='0 0 0')
-S2.I.Shapes.create_sphere(center='0 0 0.5')
-S1.I.Surface.compute_difference(other='S2',result='R')
+S1.I.Shapes.create_sphere(center=[0 0 0])
+S2.I.Shapes.create_sphere(center=[0 0 0.5])
+S1.I.Surface.compute_difference(other=S2,result='R')
 scene_graph.objects.R.save('difference.obj')
 ```
 
@@ -122,13 +120,13 @@ def register_graphite_object(O):
 def register_graphite_objects():
    for i in dir(scene_graph.objects):
        register_graphite_object(scene_graph.resolve(i))
-   
+
 scene_graph = gom.meta_types.OGF.SceneGraph.create()
 S1 = scene_graph.create_object('Mesh','S1')
-S1.I.Shapes.create_sphere(center='0 0 0')
+S1.I.Shapes.create_sphere(center=[0 0 0])
 S2 = scene_graph.create_object('Mesh','S2')
-S2.I.Shapes.create_sphere(center='0.5 0 0')
-S1.I.Surface.compute_intersection('S2','S')
+S2.I.Shapes.create_sphere(center=[0.5 0 0])
+S1.I.Surface.compute_intersection(S2,'S')
 
 ps.init()
 register_graphite_objects()
@@ -167,8 +165,8 @@ If we are in _Graphite in Python_ mode, then `gom` does not exists, so we import
 Then we load the `.obj` file with the violin's geometry (or create an octogon if the file was not present). The `PROJECT_ROOT` gom environement variable points to the Graphite installation (_note: it is not a true environment variable, it is internal to Graphite_).
 
 ```Python
-file = gom.get_environment_value('PROJECT_ROOT')+'/lib/data/violin.obj'   
-   
+file = gom.get_environment_value('PROJECT_ROOT')+'/lib/data/violin.obj'
+
 if os.path.isfile(file):
    S = scene_graph.load_object(file)
 else:
@@ -220,7 +218,7 @@ def plot_eigen(n):
    plt.triplot(triang,'k-')
    plt.title('eigen' + str(n))
 
-def highres_contours_plot_eigen(n):   
+def highres_contours_plot_eigen(n):
    plt.gca().set_aspect('equal')
    z = VV[:,n]
    refiner = mtri.UniformTriRefiner(triang)
@@ -287,7 +285,7 @@ import matplotlib.cm as cm
 
 triang = mtri.Triangulation(X,Y,T)
 
-plt.figure(figsize=(16,8))   
+plt.figure(figsize=(16,8))
 plt.triplot(triang)
 plt.show()
 ```
@@ -303,18 +301,18 @@ def plot_eigen(n):
 ```
 And use it as follows:
 ```Python3
-plt.figure(figsize=(16,8))   
-     
+plt.figure(figsize=(16,8))
+
 for n in range(1,5):
    plt.subplot(220+n)
    plot_eigen(n*10)
-    
+
 plt.show()
 ```
 [[jupyter_MH_1.png]]
 To better see the variations of the Manifold Harmonics, one can use isocontour lines, as follows:
 ```Python
-def highres_contours_plot_eigen(n):   
+def highres_contours_plot_eigen(n):
    plt.gca().set_aspect('equal')
    z = VV[:,n]
    refiner = mtri.UniformTriRefiner(triang)
@@ -337,7 +335,7 @@ plt.show()
 ... you can also display several ones on the same figure:
 ```Python
 plt.figure(figsize=(9,9))
-   
+
 for n in range(1,5):
    plt.subplot(220+n)
    highres_contours_plot_eigen(n*10)
@@ -376,4 +374,3 @@ print_spectrum : bool = false
 if true, prints eigenvalue to the terminal.
 ```
 - The list of all commands that one can apply to a mesh is [here](https://github.com/BrunoLevy/GraphiteThree/wiki/Mesh). Note that the interface to use may differ from the menu name.
-
