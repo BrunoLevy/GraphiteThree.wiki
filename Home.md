@@ -46,6 +46,12 @@ Advanced tutorials
   - [Scripting Graphite in Python and Jupyter Notebook](python)
   - [Optimal transport](Transport)
 
+Third-party plugins from [PIXEL team](https://pixel.inria.fr/)
+--------------------------------------------------------------
+  - [TEXEL plugins](https://github.com/ultimaille/graphite-texel-plugins)
+  - [add-on loader](https://github.com/ultimaille/graphite-addon-loader)
+  - [add-on examples](https://github.com/ultimaille/graphite-addon-examples)
+
 Releases
 --------
   - [Latest release](https://github.com/BrunoLevy/GraphiteThree/releases)
