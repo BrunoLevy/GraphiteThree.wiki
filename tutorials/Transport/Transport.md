@@ -22,7 +22,6 @@ In this tutorial, you will learn:
 
 # References and links
 
-- [Twitter thread](https://twitter.com/BrunoLevy01/status/1534074335962574848)
 - [Physics Magazine](https://physics.aps.org/articles/v15/75)
 - [Physical Review Letters](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.128.201302)
 - [Recorded Course on OT at Symposium on Geometry Processing 2018](https://www.youtube.com/watch?v=pKQJujt7Kbs&t=5284s)
