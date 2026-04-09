@@ -4,7 +4,7 @@
 - Uncompress the archive where you want
 - Click on `graphite.bat` to start it
 
-**Note 1** The first time you start Graphite, Windows will complain with a (rather frightening) dialog box
+**Note 1** To be able to run Graphite, you will first need to deactivate Smart App Control. Then, the first time you start Graphite, Windows will complain with a (rather frightening) dialog box
 from Microsoft Defender SmartScreen that starting `graphite.bat` represents a risk for your computer.
 Click on `Additional information`, then it will indicate that the application is from an `Unknown editor`.
 Click on the button `Execute anyway` that appeared when you clicked on `Additional information`.
